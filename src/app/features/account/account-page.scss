@@ -9,7 +9,7 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 44rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(44rem, 48%));
   gap: var(--space-6);
   align-items: start;
 
@@ -27,7 +27,7 @@
 }
 
 .section-title {
-  font-size: 1.75rem;
+  font-size: var(--font-size-2xl);
   font-weight: 500;
 }
 
@@ -35,12 +35,24 @@
   display: flex;
   gap: var(--space-4);
   align-items: baseline;
+
+  .text-link {
+    font-size: var(--font-size-md);
+  }
 }
 
 .status-row {
   display: grid;
   grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
   gap: var(--space-4);
+
+  // Both cards are 159px tall in the design with their content centred.
+  app-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 9.9375rem;
+  }
 
   @include tablet-down {
     grid-template-columns: minmax(0, 1fr);

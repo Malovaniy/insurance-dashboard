@@ -14,7 +14,13 @@
           <h4 class="tile__title" id="overall-score">Overall Score</h4>
           <p class="score">
             {{ winnability.score }}%
-            <app-winnability-dots [score]="winnability.score" showLabel outlined />
+            <app-winnability-dots
+              class="large"
+              dotSize="0.625rem"
+              [score]="winnability.score"
+              showLabel
+              outlined
+            />
           </p>
         </section>
 

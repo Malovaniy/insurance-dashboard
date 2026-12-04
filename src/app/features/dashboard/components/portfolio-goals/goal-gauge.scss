@@ -10,7 +10,8 @@
 
 .gauge {
   position: relative;
-  padding: 1.75rem 0 2rem;
+  // Matches the design's rhythm: target label above, caption and air below.
+  padding: 2.5rem 0 2rem;
 }
 
 .track {
@@ -68,7 +69,7 @@
 }
 
 .target {
-  top: 0.35rem;
+  top: 0.9rem;
   color: var(--color-text-subtle);
 }
 

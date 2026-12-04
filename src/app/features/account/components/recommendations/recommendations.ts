@@ -57,7 +57,7 @@ import { AccountFacade } from '../../data-access/account-facade';
       gap: var(--space-4);
       padding: var(--space-5) var(--space-6);
       background: var(--color-surface-raised);
-      border-radius: var(--radius-xl);
+      border-radius: 1.875rem;
     }
     .title {
       display: flex;
@@ -84,12 +84,12 @@ import { AccountFacade } from '../../data-access/account-facade';
     }
     .item__title {
       margin: 0 0 var(--space-1);
-      font-size: var(--font-size-md);
+      font-size: var(--font-size-lg);
     }
     .item__description {
       max-width: 52rem;
       margin: 0;
-      font-size: var(--font-size-md);
+      font-size: var(--font-size-lg);
       color: var(--color-text-muted);
     }
     .apply,
@@ -98,15 +98,15 @@ import { AccountFacade } from '../../data-access/account-facade';
       min-width: 11rem;
     }
     .apply {
-      height: 3.5rem;
-      font-size: var(--font-size-md);
+      height: 3.625rem;
+      font-size: var(--font-size-lg);
     }
     .applied {
       display: inline-flex;
       gap: var(--space-2);
       align-items: center;
       justify-content: center;
-      height: 3.5rem;
+      height: 3.625rem;
       color: var(--color-success);
       border: 1px solid currentcolor;
       border-radius: var(--radius-pill);

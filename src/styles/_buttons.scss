@@ -30,10 +30,13 @@
     opacity: 0.5;
   }
 
+  // Toolbar pills in the design: 99 x 28 px, 16px label.
   &--sm {
+    min-width: 6.1875rem;
     height: 1.75rem;
     padding: 0 var(--space-4);
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
+    font-weight: 400;
   }
 
   &--lg {

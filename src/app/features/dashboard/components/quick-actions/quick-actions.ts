@@ -22,6 +22,10 @@ import { QUICK_ACTIONS } from './quick-actions.config';
     :host {
       display: block;
     }
+    /* 264px card in the design: less air under the last button. */
+    app-card {
+      padding-bottom: var(--space-4);
+    }
     .actions {
       display: flex;
       flex-direction: column;

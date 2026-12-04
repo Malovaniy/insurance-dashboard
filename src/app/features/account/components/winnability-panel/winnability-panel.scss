@@ -16,7 +16,7 @@
 .tiles {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: var(--space-3);
+  gap: var(--space-2);
 
   @include mobile-down {
     grid-template-columns: minmax(0, 1fr);
@@ -31,7 +31,7 @@
   min-width: 0;
   padding: var(--space-5) var(--space-6);
   background: var(--color-surface-raised);
-  border-radius: var(--radius-xl);
+  border-radius: 1.875rem;
 }
 
 .tile__title {
@@ -62,10 +62,11 @@
 
 .position__row {
   display: grid;
-  grid-template-columns: minmax(3rem, 1fr) auto;
+  // Labels sit left-aligned right after the bars, as in the design.
+  grid-template-columns: minmax(3rem, 1fr) max-content;
   gap: var(--space-3);
   align-items: center;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   color: var(--color-text-muted);
 }
 
@@ -76,7 +77,7 @@
 .factors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
 
   @include mobile-down {
     grid-template-columns: minmax(0, 1fr);
@@ -129,7 +130,7 @@
   width: 2.75rem;
   height: 2.75rem;
   font-size: var(--font-size-md);
-  color: var(--color-text-muted);
+  color: var(--factor-color);
   border: 1.5px solid var(--factor-color);
   border-radius: 50%;
 }

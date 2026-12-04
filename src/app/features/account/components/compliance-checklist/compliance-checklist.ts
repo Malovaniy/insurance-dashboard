@@ -46,7 +46,7 @@ const SKELETON_ITEMS = [1, 2, 3, 4] as const;
     .checks {
       display: grid;
       grid-template-columns: repeat(2, max-content);
-      gap: var(--space-6) var(--space-12);
+      gap: var(--space-8) 3.5rem;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -55,7 +55,7 @@ const SKELETON_ITEMS = [1, 2, 3, 4] as const;
       display: flex;
       gap: var(--space-2);
       align-items: center;
-      font-size: clamp(var(--font-size-md), 1.05vw, 1.25rem);
+      font-size: clamp(var(--font-size-md), 0.95vw, var(--font-size-lg));
     }
     .check app-icon {
       color: var(--color-success);
