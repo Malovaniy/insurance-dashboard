@@ -50,7 +50,7 @@ const STAGE_LABELS: Record<AccountStage, string> = {
       flex-direction: column;
       gap: var(--space-3);
       align-items: center;
-      font-size: var(--font-size-lg);
+      font-size: clamp(var(--font-size-md), 1.25vw, var(--font-size-xl));
       text-align: center;
     }
     /* Dashed connector to the previous step. */

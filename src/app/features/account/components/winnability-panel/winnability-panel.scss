@@ -136,7 +136,7 @@
 
 .factor__label {
   grid-area: label;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
 }
 
 .factor__meter {
@@ -154,6 +154,6 @@
 }
 
 .factor__impact {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   color: var(--color-text-muted);
 }

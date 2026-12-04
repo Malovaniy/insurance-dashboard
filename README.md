@@ -2,7 +2,7 @@
 
 An underwriting workspace built with Angular 22: a **Dashboard** with the underwriter's work queue, portfolio goals, market news and accounts, and an **Account** page with metrics, policies, winnability insights, broker communication and a full policies table.
 
-- **Live demo:** _the Vercel URL is added here after the first deploy_
+- **Live demo:** https://insurance-dashboard-gamma.vercel.app
 - **Repository:** https://github.com/Malovaniy/insurance-dashboard
 - **Designs:** [`docs/design/dashboard.png`](docs/design/dashboard.png), [`docs/design/account.png`](docs/design/account.png)
 
@@ -212,6 +212,7 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
   2. `FAIL-` save: rollback and the form restored.
   3. Viewer redirected from the form route.
   4. axe audit of both pages.
+- **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 5 tests pass there too.
 - **CI:** `.github/workflows/ci.yml` runs on every PR and every push to `main` in two parallel jobs:
   - lint, type-check of the API, unit tests and build;
   - Playwright e2e, which uploads the HTML report on failure.
@@ -226,6 +227,8 @@ The mock database lives in each function instance's memory. Changes made in the 
 
 - **Typos fixed:** "Prorerty" → Property, "DESICION" → Decision, "Review details link" → Review details, `client&#39;s` → client's. Dates use one format, `MM/dd/yyyy`.
 - **Policies table totals are computed from the rows.** The design shows a total rate change of 6.9% and a loss ratio of 58.3%, but these cannot be derived from its own rows. Here they are premium-weighted from the data: 5.4% and 41.7% for the seed.
+- **Policy cards and the table show the same policies.** The design's cards include a _Property_ policy ($64,829.83) that is missing from the design's own table. Here both blocks read from one source, so the account has four policies everywhere. The cards row also gets an **Add policy** tile for underwriters.
+- **Account logo:** the design uses a company logo image. Without a real asset, the app shows a line-of-business icon in the same white circle.
 - **Exposure Distribution** bars are proportional to the real percentages. In the design they are drawn freehand.
 - **Contrast:** as described above, the blue fills and links are slightly adjusted. The red rate-change text uses `#f07171` instead of `#cc0101`, which fails on the dark background. Secondary grey text is slightly lighter.
 - **Message states:** the design shows a message with a Reply button but no "New" badge, which two states cannot express. Messages therefore have three states: `new`, `read` and `responded`.

@@ -2,7 +2,7 @@
 
 :host {
   display: grid;
-  grid-template-columns: 19rem minmax(0, 1fr);
+  grid-template-columns: 21.5rem minmax(0, 1fr);
   gap: var(--space-6);
   padding: var(--space-6);
 
@@ -41,7 +41,7 @@
   justify-content: space-between;
   width: 100%;
   padding: var(--space-2) 0;
-  font-size: var(--font-size-lg);
+  font-size: clamp(var(--font-size-lg), 1.25vw, var(--font-size-xl));
   color: var(--color-text);
   text-align: left;
   text-transform: uppercase;
@@ -79,7 +79,7 @@
 
 .panel-link {
   padding: var(--space-2) 0;
-  font-size: var(--font-size-sm);
+  font-size: clamp(var(--font-size-sm), 0.95vw, var(--font-size-lg));
   color: var(--color-text);
   text-align: left;
   background: none;

@@ -22,7 +22,7 @@ const SKELETON_ITEMS = [1, 2, 3, 4] as const;
         <ul class="checks">
           @for (item of facade.insights()?.compliance.items ?? []; track item.key) {
             <li class="check" [class.check--open]="!item.done">
-              <app-icon [name]="item.done ? 'circle-check' : 'circle-dashed'" [size]="20" />
+              <app-icon [name]="item.done ? 'circle-check' : 'circle-dashed'" [size]="22" />
               {{ item.label }}
               <span class="sr-only">{{ item.done ? '(done)' : '(outstanding)' }}</span>
             </li>
@@ -55,7 +55,7 @@ const SKELETON_ITEMS = [1, 2, 3, 4] as const;
       display: flex;
       gap: var(--space-2);
       align-items: center;
-      font-size: var(--font-size-md);
+      font-size: clamp(var(--font-size-md), 1.05vw, 1.25rem);
     }
     .check app-icon {
       color: var(--color-success);

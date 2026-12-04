@@ -86,7 +86,7 @@
     </div>
   </form>
 } @else if (canReply()) {
-  <button #replyButton type="button" appButton size="sm" class="reply-button" (click)="openReply()">
+  <button #replyButton type="button" appButton class="reply-button" (click)="openReply()">
     Reply<span class="sr-only"> to {{ msg.subject }}</span>
   </button>
 }
