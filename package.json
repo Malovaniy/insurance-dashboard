@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "seed": "tsx mock-api/seed/generate.ts",
     "typecheck:api": "tsc -p mock-api/tsconfig.json",
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json",
     "icons": "tsx scripts/build-icons.ts"
   },
   "private": true,

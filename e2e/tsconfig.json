@@ -1,0 +1,5 @@
+{
+  "extends": "../mock-api/tsconfig.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["./**/*.ts", "../playwright.config.ts"]
+}

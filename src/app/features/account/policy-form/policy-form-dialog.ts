@@ -122,8 +122,10 @@ export class PolicyFormDialog {
       if (has('policyNo', 'required')) errors.policyNo = 'Enter a policy number.';
       else if (has('policyNo', 'policyNumberFormat'))
         errors.policyNo = `Use the format ${POLICY_NUMBER_EXAMPLE}.`;
-      else if (has('policyNo', 'policyNumberTaken'))
-        errors.policyNo = 'This policy number is already in use.';
+    }
+    // A server-confirmed clash is shown as soon as it is known, without waiting for blur.
+    if (has('policyNo', 'policyNumberTaken')) {
+      errors.policyNo = 'This policy number is already in use.';
     }
     if (visible('lob') && has('lob', 'required')) errors.lob = 'Choose a line of business.';
 

@@ -46,6 +46,10 @@ export function createMockApi({ latencyMs = [300, 700], logger = false }: Option
   if (logger) {
     api.use(requestLogger);
   }
+  /** Public readiness probe (used by Playwright's webServer and uptime checks). */
+  api.get('/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
   api.use(jsonServer.bodyParser);
   api.use(latency(...latencyMs));
   api.use(requireBearerToken);
