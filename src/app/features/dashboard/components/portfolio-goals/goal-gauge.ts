@@ -38,7 +38,9 @@ export interface GaugeZone {
             [style.width.%]="zone.width"
           ></span>
         }
-        <span class="value" [style.left.%]="valuePosition()">{{ valueLabel() }}</span>
+        <span class="value" [style.left.%]="valuePosition()" [attr.data-tone]="valueTone()">{{
+          valueLabel()
+        }}</span>
       </div>
       <span
         class="marker"

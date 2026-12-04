@@ -3,7 +3,7 @@
     <app-error-state message="Policies could not be loaded." (retry)="facade.retryPolicies()" />
   }
   @case ('success') {
-    @if (cards().length || facade.canEdit()) {
+    @if (cards().length) {
       <ul class="track" tabindex="0" aria-label="Policies of this account">
         @for (card of cards(); track card.policy.id) {
           <li
@@ -29,14 +29,6 @@
                 >
               </a>
             }
-          </li>
-        }
-        @if (facade.canEdit()) {
-          <li class="policy policy--add">
-            <a class="policy__add" routerLink="policies/new" scroll="manual">
-              <app-icon name="plus" [size]="24" />
-              Add policy
-            </a>
           </li>
         }
       </ul>

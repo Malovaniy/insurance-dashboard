@@ -177,6 +177,7 @@ export class DashboardFacade {
     this.navigate(toQueryParams({ ...this.query(), ...patch }), replaceUrl);
   }
 
+  /** Query-param updates keep the scroll position: the user stays at the table. */
   private navigate(queryParams: Params, replaceUrl = false): void {
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -184,6 +185,7 @@ export class DashboardFacade {
       queryParamsHandling: 'merge',
       preserveFragment: true,
       replaceUrl,
+      scroll: 'manual',
     });
   }
 }

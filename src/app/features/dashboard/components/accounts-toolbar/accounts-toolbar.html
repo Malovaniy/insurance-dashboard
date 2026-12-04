@@ -102,9 +102,10 @@
         type="button"
         class="menu-item"
         cdkMenuItemRadio
-        [cdkMenuItemDisabled]="!query().sort"
-        [cdkMenuItemChecked]="query().dir === 'asc'"
-        (cdkMenuItemTriggered)="sortChange.emit({ field: query().sort, dir: 'asc' })"
+        [cdkMenuItemChecked]="!!query().sort && query().dir === 'asc'"
+        (cdkMenuItemTriggered)="
+          sortChange.emit({ field: query().sort ?? defaultSortField, dir: 'asc' })
+        "
       >
         Ascending
       </button>
@@ -112,9 +113,10 @@
         type="button"
         class="menu-item"
         cdkMenuItemRadio
-        [cdkMenuItemDisabled]="!query().sort"
-        [cdkMenuItemChecked]="query().dir === 'desc'"
-        (cdkMenuItemTriggered)="sortChange.emit({ field: query().sort, dir: 'desc' })"
+        [cdkMenuItemChecked]="!!query().sort && query().dir === 'desc'"
+        (cdkMenuItemTriggered)="
+          sortChange.emit({ field: query().sort ?? defaultSortField, dir: 'desc' })
+        "
       >
         Descending
       </button>
