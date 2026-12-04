@@ -22,6 +22,10 @@ export const routes: Routes = [
         pathMatch: 'full',
         redirectTo: () => inject(Router).createUrlTree(['/dashboard'], { fragment: 'my-accounts' }),
       },
+      {
+        path: 'accounts/:id',
+        loadChildren: () => import('./features/account/account.routes'),
+      },
       { path: 'brokers', title: 'Brokers', loadComponent: comingSoon, data: { title: 'Brokers' } },
       {
         path: 'submissions',

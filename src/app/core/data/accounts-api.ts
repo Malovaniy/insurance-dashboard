@@ -1,7 +1,8 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, type Observable } from 'rxjs';
+import { map, type Observable, shareReplay, tap } from 'rxjs';
 import { API_URL } from '../api/api-url';
+import { SKIP_ERROR_TOAST } from '../api/http-context';
 import { type Account, type AccountStatus, type Appetite } from '../models/account.model';
 import { type Page } from '../models/page.model';
 
@@ -20,6 +21,7 @@ export interface AccountListCriteria {
 export class AccountsApi {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = inject(API_URL);
+  private readonly detailCache = new Map<number, Observable<Account>>();
 
   list(criteria: AccountListCriteria): Observable<Page<Account>> {
     let params = new HttpParams().set('_page', criteria.page).set('_limit', criteria.size);
@@ -39,7 +41,25 @@ export class AccountsApi {
       );
   }
 
+  /**
+   * Account details are requested by both the route resolver and the title
+   * resolver; the per-id `shareReplay` cache dedupes them into one request and
+   * serves repeat visits instantly. Failed lookups are evicted.
+   */
   getById(id: number): Observable<Account> {
-    return this.http.get<Account>(`${this.baseUrl}/accounts/${id}`);
+    let request = this.detailCache.get(id);
+    if (!request) {
+      request = this.http
+        .get<Account>(`${this.baseUrl}/accounts/${id}`, {
+          // Callers decide how to present a missing account (redirect + own message).
+          context: new HttpContext().set(SKIP_ERROR_TOAST, true),
+        })
+        .pipe(
+          tap({ error: () => this.detailCache.delete(id) }),
+          shareReplay({ bufferSize: 1, refCount: false }),
+        );
+      this.detailCache.set(id, request);
+    }
+    return request;
   }
 }
