@@ -1,0 +1,204 @@
+@use 'mixins' as *;
+
+// Shared data-table look used by the dashboard and account tables.
+.table-scroll {
+  position: relative;
+  max-height: var(--table-max-height, none);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.data-table {
+  width: 100%;
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-2);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: var(--space-5);
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-block: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--color-surface-header);
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    position: relative;
+    transition: background-color var(--duration-fast) var(--easing);
+
+    &:hover,
+    &:focus-within {
+      background: rgb(59 130 246 / 8%);
+    }
+
+    &:focus-within {
+      box-shadow: inset 3px 0 0 var(--color-primary);
+    }
+  }
+
+  .group-row th {
+    padding-block: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--color-surface-raised);
+  }
+
+  .cell-primary {
+    display: block;
+    color: var(--color-text);
+  }
+
+  .cell-secondary {
+    display: block;
+    font-size: var(--font-size-sm);
+    line-height: 1.1;
+    color: var(--color-text-muted);
+  }
+
+  .cell-actions {
+    width: 3.5rem;
+    text-align: center;
+  }
+
+  .num {
+    text-align: right;
+  }
+
+  // Makes the whole row clickable through the primary link while keeping one tab stop.
+  .row-link {
+    color: inherit;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      content: '';
+    }
+
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+
+  // Interactive controls inside a row must sit above the stretched link.
+  .row-control {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.sort-button {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+
+  &:hover,
+  &[data-active='true'] {
+    color: var(--color-text);
+  }
+
+  .sort-indicator {
+    font-size: 0.7em;
+    opacity: 0.7;
+  }
+}
+
+.kebab {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--color-primary);
+  }
+}
+
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 12rem;
+  padding: var(--space-2);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+
+  .menu-label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .menu-item {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      background: var(--color-primary-soft);
+      box-shadow: none;
+    }
+
+    &[aria-checked='true'] {
+      color: var(--color-primary);
+    }
+  }
+
+  .menu-divider {
+    height: 1px;
+    margin: var(--space-1) 0;
+    background: var(--color-border);
+    border: 0;
+  }
+}

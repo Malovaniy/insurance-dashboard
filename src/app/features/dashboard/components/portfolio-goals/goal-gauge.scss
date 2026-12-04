@@ -1,0 +1,98 @@
+:host {
+  display: block;
+}
+
+.label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.gauge {
+  position: relative;
+  padding: 1.75rem 0 2rem;
+}
+
+.track {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+.zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  &[data-tone='good'] {
+    background: var(--color-success);
+  }
+
+  &[data-tone='watch'] {
+    background: var(--color-warning);
+  }
+
+  &[data-tone='bad'] {
+    background: var(--color-danger-strong);
+  }
+}
+
+.value {
+  position: absolute;
+  top: 50%;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.target,
+.marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.625rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.target {
+  top: 0.35rem;
+  color: var(--color-text-subtle);
+}
+
+.target__arrow {
+  width: 0;
+  height: 0;
+  border-top: 0.45rem solid var(--color-primary);
+  border-right: 0.45rem solid transparent;
+  border-left: 0.45rem solid transparent;
+}
+
+.marker {
+  bottom: 0.1rem;
+  font-weight: 500;
+  color: var(--marker-color);
+
+  --marker-color: var(--color-success);
+
+  &[data-tone='watch'] {
+    --marker-color: var(--color-warning);
+  }
+
+  &[data-tone='bad'] {
+    --marker-color: var(--color-danger-text);
+  }
+}
+
+.marker__arrow {
+  width: 0;
+  height: 0;
+  border-right: 0.45rem solid transparent;
+  border-bottom: 0.45rem solid var(--marker-color);
+  border-left: 0.45rem solid transparent;
+}

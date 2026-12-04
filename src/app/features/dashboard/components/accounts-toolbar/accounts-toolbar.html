@@ -1,0 +1,158 @@
+<app-search-input label="Search accounts" [value]="searchText()" (valueChange)="onSearch($event)" />
+
+<button
+  type="button"
+  appButton="outline"
+  size="sm"
+  cdkOverlayOrigin
+  #filterOrigin="cdkOverlayOrigin"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="filterOpen()"
+  aria-controls="accounts-filter-panel"
+  (click)="filterOpen.set(!filterOpen())"
+>
+  Filter
+  @if (filterCount()) {
+    <span class="count" [attr.aria-label]="filterCount() + ' active'">{{ filterCount() }}</span>
+  }
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="filterOrigin"
+  [cdkConnectedOverlayOpen]="filterOpen()"
+  [cdkConnectedOverlayPositions]="filterPositions"
+  (overlayOutsideClick)="closeFilter()"
+  (detach)="closeFilter()"
+  (overlayKeydown)="onOverlayKeydown($event)"
+>
+  <div
+    id="accounts-filter-panel"
+    class="menu-panel filter-panel"
+    role="dialog"
+    aria-label="Filter accounts"
+    cdkTrapFocus
+    cdkTrapFocusAutoCapture
+  >
+    <fieldset>
+      <legend class="menu-label">Status</legend>
+      @for (status of statuses; track status) {
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="query().status.includes(status)"
+            (change)="statusToggle.emit(status)"
+          />
+          {{ status }}
+        </label>
+      }
+    </fieldset>
+    <fieldset>
+      <legend class="menu-label">Appetite</legend>
+      @for (appetite of appetites; track appetite) {
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="query().appetite.includes(appetite)"
+            (change)="appetiteToggle.emit(appetite)"
+          />
+          {{ appetite }}
+        </label>
+      }
+    </fieldset>
+    <div class="filter-actions">
+      <button
+        type="button"
+        class="text-link"
+        [disabled]="!filterCount()"
+        (click)="filtersClear.emit()"
+      >
+        Clear all
+      </button>
+      <button type="button" appButton size="sm" (click)="closeFilter()">Done</button>
+    </div>
+  </div>
+</ng-template>
+
+<button type="button" appButton="outline" size="sm" [cdkMenuTriggerFor]="sortMenu">
+  Sort
+  @if (query().sort; as field) {
+    <span class="sr-only">(by {{ sortLabels[field] }})</span>
+  }
+</button>
+<ng-template #sortMenu>
+  <div class="menu-panel" cdkMenu>
+    <p class="menu-label" id="sort-by-label">Sort by</p>
+    <div cdkMenuGroup aria-labelledby="sort-by-label">
+      @for (field of sortFields; track field) {
+        <button
+          type="button"
+          class="menu-item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="query().sort === field"
+          (cdkMenuItemTriggered)="sortChange.emit({ field, dir: query().dir })"
+        >
+          {{ sortLabels[field] }}
+        </button>
+      }
+    </div>
+    <hr class="menu-divider" />
+    <div cdkMenuGroup aria-label="Direction">
+      <button
+        type="button"
+        class="menu-item"
+        cdkMenuItemRadio
+        [cdkMenuItemDisabled]="!query().sort"
+        [cdkMenuItemChecked]="query().dir === 'asc'"
+        (cdkMenuItemTriggered)="sortChange.emit({ field: query().sort, dir: 'asc' })"
+      >
+        Ascending
+      </button>
+      <button
+        type="button"
+        class="menu-item"
+        cdkMenuItemRadio
+        [cdkMenuItemDisabled]="!query().sort"
+        [cdkMenuItemChecked]="query().dir === 'desc'"
+        (cdkMenuItemTriggered)="sortChange.emit({ field: query().sort, dir: 'desc' })"
+      >
+        Descending
+      </button>
+    </div>
+    @if (query().sort) {
+      <hr class="menu-divider" />
+      <button
+        type="button"
+        class="menu-item"
+        cdkMenuItem
+        (cdkMenuItemTriggered)="sortChange.emit({ field: null, dir: 'asc' })"
+      >
+        Clear sorting
+      </button>
+    }
+  </div>
+</ng-template>
+
+<button type="button" appButton="outline" size="sm" [cdkMenuTriggerFor]="groupMenu">Group</button>
+<ng-template #groupMenu>
+  <div class="menu-panel" cdkMenu>
+    <p class="menu-label" id="group-by-label">Group by</p>
+    <div cdkMenuGroup aria-labelledby="group-by-label">
+      @for (grouping of groupings; track grouping.value) {
+        <button
+          type="button"
+          class="menu-item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="query().group === grouping.value"
+          (cdkMenuItemTriggered)="groupingChange.emit(grouping.value)"
+        >
+          {{ grouping.label }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+
+@if (canCreate()) {
+  <a appButton size="sm" routerLink="/submissions"> <span aria-hidden="true">+</span> New </a>
+}

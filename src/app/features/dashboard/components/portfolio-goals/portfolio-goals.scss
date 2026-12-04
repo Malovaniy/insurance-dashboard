@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.goals {
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.target-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.target-bar__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.target-bar__row {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+
+  app-progress-bar {
+    flex: 1;
+  }
+}
+
+.target-bar__goal {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.target-bar__pct {
+  // Sits under the end of the filled part, as in the design.
+  padding-left: calc(var(--pct) * 0.85% - 1.5rem);
+  font-size: 0.625rem;
+  color: var(--color-text-subtle);
+}
+
+.skeleton-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}

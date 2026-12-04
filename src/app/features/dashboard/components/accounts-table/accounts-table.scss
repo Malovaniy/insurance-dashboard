@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.table-scroll {
+  --table-max-height: 70vh;
+
+  transition: opacity var(--duration-base) var(--easing);
+
+  &.busy {
+    opacity: 0.55;
+  }
+}
+
+.data-table {
+  min-width: 78rem;
+
+  td {
+    white-space: nowrap;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}
+
+.premium {
+  font-weight: 600;
+  color: var(--color-primary);
+}

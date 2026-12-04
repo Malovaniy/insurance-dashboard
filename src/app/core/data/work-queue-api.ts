@@ -11,8 +11,6 @@ export class WorkQueueApi {
 
   /** All queues at once: tab counters are derived on the client. */
   list(): Observable<WorkItem[]> {
-    return this.http.get<WorkItem[]>(`${this.baseUrl}/workQueue`, {
-      params: { _sort: 'created', _order: 'desc' },
-    });
+    return this.http.get<WorkItem[]>(`${this.baseUrl}/workQueue`);
   }
 }

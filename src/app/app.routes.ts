@@ -42,6 +42,24 @@ export const routes: Routes = [
         data: { title: 'Goals & Rules' },
       },
       {
+        path: 'quotes',
+        title: 'Quote Builder',
+        loadComponent: comingSoon,
+        data: { title: 'Quote Builder' },
+      },
+      {
+        path: 'risk-models',
+        title: 'Risk Models',
+        loadComponent: comingSoon,
+        data: { title: 'Risk Models' },
+      },
+      {
+        path: 'documents',
+        title: 'Documents',
+        loadComponent: comingSoon,
+        data: { title: 'Documents Upload' },
+      },
+      {
         path: 'admin',
         title: 'Admin',
         canActivate: [roleGuard('underwriter')],

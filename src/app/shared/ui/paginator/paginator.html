@@ -1,0 +1,43 @@
+<p class="summary" aria-live="polite">{{ range().from }}–{{ range().to }} of {{ total() }}</p>
+
+<div class="size">
+  <label [for]="sizeId">Rows per page</label>
+  <select [id]="sizeId" class="size__select" [value]="pageSize()" (change)="onSizeChange($event)">
+    @for (size of pageSizes(); track size) {
+      <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+    }
+  </select>
+</div>
+
+<nav class="pages" [attr.aria-label]="label()">
+  <button
+    type="button"
+    class="page-btn"
+    aria-label="Previous page"
+    [disabled]="page() <= 1"
+    (click)="pageChange.emit(page() - 1)"
+  >
+    <app-icon name="chevron-left" [size]="18" />
+  </button>
+  @for (p of pages(); track p) {
+    <button
+      type="button"
+      class="page-btn"
+      [class.page-btn--current]="p === page()"
+      [attr.aria-current]="p === page() ? 'page' : null"
+      [attr.aria-label]="'Page ' + p"
+      (click)="pageChange.emit(p)"
+    >
+      {{ p }}
+    </button>
+  }
+  <button
+    type="button"
+    class="page-btn"
+    aria-label="Next page"
+    [disabled]="page() >= pageCount()"
+    (click)="pageChange.emit(page() + 1)"
+  >
+    <app-icon name="chevron-right" [size]="18" />
+  </button>
+</nav>

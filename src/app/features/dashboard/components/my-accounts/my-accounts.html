@@ -1,0 +1,53 @@
+<app-card heading="My accounts" id="my-accounts" class="accounts">
+  <app-accounts-toolbar
+    cardActions
+    [query]="facade.query()"
+    [canCreate]="session.canEdit()"
+    (searchChange)="facade.search($event)"
+    (statusToggle)="facade.toggleStatus($event)"
+    (appetiteToggle)="facade.toggleAppetite($event)"
+    (filtersClear)="facade.clearFilters()"
+    (sortChange)="onSort($event)"
+    (groupingChange)="facade.setGrouping($event)"
+  />
+
+  <p class="sr-only" aria-live="polite">{{ resultSummary() }}</p>
+
+  @if (failed()) {
+    <app-error-state message="We couldn't load your accounts." (retry)="facade.retryAccounts()" />
+  } @else if (empty()) {
+    <app-empty-state
+      icon="search"
+      title="No accounts match your criteria"
+      message="Try a different search term or clear the filters."
+    >
+      @if (facade.hasCriteria()) {
+        <button type="button" appButton="outline" size="sm" (click)="facade.clearFilters()">
+          Clear search and filters
+        </button>
+      }
+    </app-empty-state>
+  } @else {
+    <app-accounts-table
+      [groups]="facade.accountGroups()"
+      [sort]="facade.query().sort"
+      [dir]="facade.query().dir"
+      [loading]="firstLoad()"
+      [busy]="refreshing()"
+      [canEdit]="session.canEdit()"
+      (sortBy)="facade.sortBy($event)"
+    />
+    @if (!firstLoad()) {
+      <app-paginator
+        label="My accounts pages"
+        [page]="facade.query().page"
+        [pageCount]="facade.pageCount()"
+        [total]="facade.accountsTotal()"
+        [pageSize]="facade.query().size"
+        [pageSizes]="pageSizes"
+        (pageChange)="facade.setPage($event)"
+        (pageSizeChange)="onPageSize($event)"
+      />
+    }
+  }
+</app-card>

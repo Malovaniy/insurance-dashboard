@@ -1,0 +1,105 @@
+<app-card heading="Work Queue" class="work-queue">
+  <app-tab-group
+    ariaLabel="Work queue"
+    [tabs]="facade.queueTabs()"
+    [selected]="facade.queue()"
+    (selectedChange)="selectQueue($event)"
+    [panelId]="panelId"
+  />
+
+  <div class="table-scroll" role="tabpanel" [id]="panelId" tabindex="0" aria-label="Work items">
+    @switch (facade.workQueueStatus()) {
+      @case ('error') {
+        <app-error-state
+          message="We couldn't load your work queue."
+          (retry)="facade.retryWorkQueue()"
+        />
+      }
+      @default {
+        <table class="data-table" [attr.aria-busy]="facade.workQueueStatus() === 'loading'">
+          <caption class="sr-only">
+            Work items in the selected queue
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Originator</th>
+              <th scope="col">Client/Line</th>
+              <th scope="col">Type</th>
+              <th scope="col">Status</th>
+              <th scope="col">Created</th>
+              <th scope="col" class="cell-actions"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (facade.workQueueStatus() === 'loading' || facade.workQueueStatus() === 'idle') {
+              @for (row of skeletonRows; track row) {
+                <tr aria-hidden="true">
+                  <td><app-skeleton width="9rem" height="2rem" radius="1rem" /></td>
+                  <td><app-skeleton width="12rem" height="2rem" /></td>
+                  <td><app-skeleton width="8rem" /></td>
+                  <td><app-skeleton width="5rem" /></td>
+                  <td><app-skeleton width="5.5rem" /></td>
+                  <td></td>
+                </tr>
+              }
+            } @else {
+              @for (item of facade.queueItems(); track item.id) {
+                <tr>
+                  <td>
+                    <span class="originator">
+                      <app-avatar [name]="item.originator" />
+                      {{ item.originator }}
+                    </span>
+                  </td>
+                  <td>
+                    <a class="row-link" [routerLink]="['/accounts', item.accountId]">
+                      <span class="cell-primary">{{ item.account }}</span>
+                      <span class="cell-secondary">{{ item.line }}</span>
+                    </a>
+                  </td>
+                  <td>{{ item.type }}</td>
+                  <td>
+                    <app-status-dot [tone]="statusTone(item.status)">{{
+                      item.status
+                    }}</app-status-dot>
+                  </td>
+                  <td>{{ item.created | date }}</td>
+                  <td class="cell-actions">
+                    <button
+                      type="button"
+                      class="kebab row-control"
+                      [cdkMenuTriggerFor]="rowMenu"
+                      [attr.aria-label]="'Actions for ' + item.type + ', ' + item.account"
+                    >
+                      <app-icon name="ellipsis-vertical" [size]="16" />
+                    </button>
+                    <ng-template #rowMenu>
+                      <div class="menu-panel" cdkMenu>
+                        <a
+                          class="menu-item"
+                          cdkMenuItem
+                          [routerLink]="['/accounts', item.accountId]"
+                        >
+                          <app-icon name="arrow-right" [size]="16" /> Open account
+                        </a>
+                      </div>
+                    </ng-template>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6">
+                    <app-empty-state
+                      title="Nothing in this queue"
+                      message="New items will appear here."
+                    />
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+</app-card>

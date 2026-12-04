@@ -11,6 +11,7 @@ import {
 import { routes } from './app.routes';
 import { authHeaderInterceptor } from './core/api/auth-header-interceptor';
 import { httpErrorInterceptor } from './core/api/http-error-interceptor';
+import { provideAppDateFormat } from './core/config/date-format';
 import { PageTitleStrategy } from './core/layout/page-title-strategy';
 
 export const appConfig: ApplicationConfig = {
@@ -25,5 +26,6 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
     ),
     { provide: TitleStrategy, useClass: PageTitleStrategy },
+    provideAppDateFormat(),
   ],
 };

@@ -1,0 +1,62 @@
+<app-card heading="Portfolio goals" class="goals">
+  @if (view(); as v) {
+    <app-goal-gauge
+      label="Portfolio loss ratio target"
+      [min]="v.lossRatio.min"
+      [max]="v.lossRatio.max"
+      [zones]="v.lossRatio.zones"
+      [value]="v.lossRatio.value"
+      [valueLabel]="v.lossRatio.value + '%'"
+      [target]="v.lossRatio.target"
+      [targetText]="v.lossRatio.targetText"
+      [caption]="v.lossRatio.caption"
+      [valueText]="v.lossRatio.valueText"
+    />
+    <app-goal-gauge
+      label="Renewal retention"
+      [min]="v.retention.min"
+      [max]="v.retention.max"
+      [zones]="v.retention.zones"
+      [value]="v.retention.value"
+      [valueLabel]="v.retention.value + '%'"
+      [target]="v.retention.target"
+      [targetText]="v.retention.targetText"
+      [caption]="v.retention.caption"
+      [valueText]="v.retention.valueText"
+    />
+
+    @for (goal of v.targets; track goal.label) {
+      <div class="target-bar">
+        <p class="target-bar__label" aria-hidden="true">{{ goal.label }}</p>
+        <div class="target-bar__row">
+          <app-progress-bar
+            [label]="goal.label"
+            [value]="goal.value"
+            [max]="goal.target"
+            [valueText]="
+              (goal.value | compactCurrency) +
+              ' of ' +
+              (goal.target | compactCurrency) +
+              ', ' +
+              goal.percent +
+              '%'
+            "
+          >
+            {{ goal.value | compactCurrency }}
+          </app-progress-bar>
+          <span class="target-bar__goal">{{ goal.target | compactCurrency }}</span>
+        </div>
+        <span class="target-bar__pct" [style.--pct]="goal.percent">{{ goal.percent }}%</span>
+      </div>
+    }
+  } @else if (facade.goalsStatus() === 'error') {
+    <app-error-state message="Goals are unavailable." (retry)="facade.retryGoals()" />
+  } @else {
+    @for (row of skeletonRows; track row) {
+      <div class="skeleton-row" aria-hidden="true">
+        <app-skeleton width="70%" height="0.75rem" />
+        <app-skeleton height="1.5rem" radius="1rem" />
+      </div>
+    }
+  }
+</app-card>

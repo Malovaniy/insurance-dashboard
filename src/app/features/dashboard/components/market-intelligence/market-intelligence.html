@@ -1,0 +1,35 @@
+<app-card heading="Market intelligence" class="market">
+  @switch (facade.newsStatus()) {
+    @case ('error') {
+      <app-error-state message="News feed is unavailable." (retry)="facade.retryNews()" />
+    }
+    @case ('success') {
+      <ul class="news" role="list">
+        @for (item of facade.news(); track item.id) {
+          <li class="news__item">
+            <span class="news__dot" [attr.data-severity]="item.severity" aria-hidden="true"></span>
+            <div>
+              <p class="news__title">{{ item.title }}</p>
+              <p class="sr-only">
+                {{ severityLabels[item.severity] }}. {{ item.source }} ·
+                <time [attr.datetime]="item.publishedAt">{{
+                  item.publishedAt | date: 'MMM d'
+                }}</time>
+              </p>
+            </div>
+          </li>
+        } @empty {
+          <app-empty-state title="No market news" icon="inbox" />
+        }
+      </ul>
+    }
+    @default {
+      @for (row of skeletonRows; track row) {
+        <div class="skeleton" aria-hidden="true">
+          <app-skeleton width="1rem" height="1rem" radius="50%" />
+          <app-skeleton height="2.5rem" />
+        </div>
+      }
+    }
+  }
+</app-card>

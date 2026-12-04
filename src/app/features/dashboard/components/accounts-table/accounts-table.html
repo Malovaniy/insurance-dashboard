@@ -1,0 +1,114 @@
+<div class="table-scroll" [class.busy]="busy()">
+  <table class="data-table" [attr.aria-busy]="loading() || busy()">
+    <caption class="sr-only">
+      My accounts. Column headers are buttons that change the sort order.
+    </caption>
+    <thead>
+      <tr>
+        @for (column of columns; track column.field) {
+          @let active = sort() === column.field;
+          <th scope="col" [class.num]="column.numeric" [attr.aria-sort]="ariaSort(column.field)">
+            <button
+              type="button"
+              class="sort-button"
+              [attr.data-active]="active"
+              (click)="sortBy.emit(column.field)"
+            >
+              {{ column.label }}
+              <span class="sort-indicator" aria-hidden="true">
+                {{ active ? (dir() === 'asc' ? '▲' : '▼') : '' }}
+              </span>
+            </button>
+          </th>
+        }
+        <th scope="col" class="cell-actions"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+
+    @if (loading()) {
+      <tbody>
+        @for (row of skeletonRows; track row) {
+          <tr aria-hidden="true">
+            <td><app-skeleton width="11rem" height="2rem" /></td>
+            @for (column of skeletonColumns; track column.field) {
+              <td><app-skeleton width="4.5rem" /></td>
+            }
+            <td></td>
+          </tr>
+        }
+      </tbody>
+    } @else {
+      @for (group of groups(); track group.key) {
+        <tbody>
+          @if (group.label) {
+            <tr class="group-row">
+              <th scope="rowgroup" [attr.colspan]="columns.length + 1">
+                {{ group.label }} · {{ group.accounts.length }}
+              </th>
+            </tr>
+          }
+          @for (account of group.accounts; track account.id) {
+            <tr>
+              <td>
+                <a class="row-link" [routerLink]="['/accounts', account.id]">
+                  <span class="cell-primary">{{ account.name }}</span>
+                  <span class="cell-secondary">{{ account.type }}</span>
+                </a>
+              </td>
+              <td>{{ account.line }}</td>
+              <td>{{ account.broker }}</td>
+              <td>{{ account.renewalDate | date }}</td>
+              <td class="num premium">{{ account.premium | compactCurrency }}</td>
+              <td class="num">{{ account.ratedPremium | compactCurrency }}</td>
+              <td>
+                <app-badge [tone]="lossRatioTone(account.lossRatio)">
+                  {{ account.lossRatio }}%
+                </app-badge>
+              </td>
+              <td>
+                <app-badge appearance="soft">{{ account.appetite }}</app-badge>
+              </td>
+              <td>
+                <app-status-dot [tone]="statusTone(account.status)">{{
+                  account.status
+                }}</app-status-dot>
+              </td>
+              <td>
+                <app-badge appearance="outline">{{ account.triage }}</app-badge>
+              </td>
+              <td>
+                <app-winnability-dots [score]="account.winnabilityScore" showLabel outlined />
+              </td>
+              <td class="cell-actions">
+                <button
+                  type="button"
+                  class="kebab row-control"
+                  [cdkMenuTriggerFor]="rowMenu"
+                  [attr.aria-label]="'Actions for ' + account.name"
+                >
+                  <app-icon name="ellipsis-vertical" [size]="16" />
+                </button>
+                <ng-template #rowMenu>
+                  <div class="menu-panel" cdkMenu>
+                    <a class="menu-item" cdkMenuItem [routerLink]="['/accounts', account.id]">
+                      <app-icon name="arrow-right" [size]="16" /> Open account
+                    </a>
+                    @if (canEdit()) {
+                      <a
+                        class="menu-item"
+                        cdkMenuItem
+                        [routerLink]="['/accounts', account.id, 'policies', 'new']"
+                      >
+                        <app-icon name="plus" [size]="16" /> Add policy
+                      </a>
+                    }
+                  </div>
+                </ng-template>
+              </td>
+            </tr>
+          }
+        </tbody>
+      }
+    }
+  </table>
+</div>

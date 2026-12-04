@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.work-queue {
+  height: 100%;
+}
+
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.originator {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  white-space: nowrap;
+}
+
+td:nth-child(3),
+td:nth-child(5) {
+  white-space: nowrap;
+}
