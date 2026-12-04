@@ -1,0 +1,160 @@
+@let err = errors();
+<header class="header">
+  <h2 class="title" [id]="titleId">{{ editing ? 'Edit policy' : 'Add policy' }}</h2>
+  <button type="button" appButton="icon" class="close" aria-label="Close" (click)="cancel()">
+    <app-icon name="x" [size]="20" />
+  </button>
+</header>
+
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @if (restored) {
+    <p class="notice" role="alert">
+      <app-icon name="triangle-alert" [size]="18" />
+      The last save did not go through, so the change was undone. Your entries are restored below.
+    </p>
+  }
+
+  <div class="grid">
+    <div class="field">
+      <label for="policy-policyNo">Policy number</label>
+      <div class="control">
+        <input
+          id="policy-policyNo"
+          type="text"
+          formControlName="policyNo"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="policyNumberExample"
+          [attr.aria-invalid]="!!err.policyNo"
+          [attr.aria-describedby]="describedBy('policyNo', 'policy-policyNo-hint')"
+        />
+        @if (checkingNumber()) {
+          <app-icon class="spinner" name="loader-circle" [size]="16" />
+        }
+      </div>
+      <p class="hint" id="policy-policyNo-hint" aria-live="polite">
+        {{ checkingNumber() ? 'Checking availability…' : 'For example ' + policyNumberExample }}
+      </p>
+      @if (err.policyNo; as message) {
+        <p class="error" [id]="errorId('policyNo')">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="policy-lob">Line of business</label>
+      <select
+        id="policy-lob"
+        formControlName="lob"
+        [attr.aria-invalid]="!!err.lob"
+        [attr.aria-describedby]="describedBy('lob')"
+      >
+        <option value="" disabled>Choose…</option>
+        @for (lob of lobs; track lob) {
+          <option [value]="lob">{{ lob }}</option>
+        }
+      </select>
+      @if (err.lob; as message) {
+        <p class="error" [id]="errorId('lob')">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="policy-status">Status</label>
+      <select id="policy-status" formControlName="status" aria-describedby="policy-status-hint">
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+      <p class="hint" id="policy-status-hint">Pending quotes may leave dates empty.</p>
+    </div>
+
+    <div class="field field--check">
+      <label class="check">
+        <input type="checkbox" formControlName="excess" />
+        Excess layer
+      </label>
+      <p class="hint">Excess layers are left out of the exposure split.</p>
+    </div>
+
+    <div class="field">
+      <label for="policy-effective">Effective date</label>
+      <input
+        id="policy-effective"
+        type="date"
+        formControlName="effective"
+        [attr.aria-invalid]="!!err.effective"
+        [attr.aria-describedby]="describedBy('effective')"
+      />
+      @if (err.effective; as message) {
+        <p class="error" [id]="errorId('effective')">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="policy-expiration">Expiration date</label>
+      <input
+        id="policy-expiration"
+        type="date"
+        formControlName="expiration"
+        [attr.aria-invalid]="!!err.expiration"
+        [attr.aria-describedby]="describedBy('expiration')"
+      />
+      @if (err.expiration; as message) {
+        <p class="error" [id]="errorId('expiration')">{{ message }}</p>
+      }
+    </div>
+  </div>
+
+  <fieldset class="grid">
+    <legend>Premiums, USD</legend>
+    @for (field of moneyFields; track field[0]) {
+      @let name = field[0];
+      <div class="field">
+        <label [for]="'policy-' + name">{{ field[1] }}</label>
+        <input
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="1000"
+          [id]="'policy-' + name"
+          [formControlName]="name"
+          [attr.aria-invalid]="!!err[name]"
+          [attr.aria-describedby]="describedBy(name)"
+        />
+        @if (err[name]; as message) {
+          <p class="error" [id]="errorId(name)">{{ message }}</p>
+        }
+      </div>
+    }
+
+    <div class="field">
+      <label for="policy-lossRatio">Loss ratio, %</label>
+      <input
+        id="policy-lossRatio"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        [max]="lossRatioMax"
+        formControlName="lossRatio"
+        [attr.aria-invalid]="!!err.lossRatio"
+        [attr.aria-describedby]="describedBy('lossRatio', 'policy-lossRatio-hint')"
+      />
+      <p class="hint" id="policy-lossRatio-hint">Leave empty when there is no loss history.</p>
+      @if (err.lossRatio; as message) {
+        <p class="error" [id]="errorId('lossRatio')">{{ message }}</p>
+      }
+    </div>
+  </fieldset>
+
+  <footer class="footer">
+    @if (submitted() && errorCount()) {
+      <p class="summary" role="status">
+        {{ errorCount() === 1 ? '1 field needs' : errorCount() + ' fields need' }} attention.
+      </p>
+    }
+    <button type="button" appButton="ghost" (click)="cancel()">Cancel</button>
+    <button type="submit" appButton [loading]="submitted() && checkingNumber()">
+      {{ editing ? 'Save changes' : 'Add policy' }}
+    </button>
+  </footer>
+</form>

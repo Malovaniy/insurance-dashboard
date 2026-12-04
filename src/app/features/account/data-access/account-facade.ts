@@ -1,6 +1,7 @@
 import { inject, Injectable, type Signal } from '@angular/core';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { distinctUntilChanged, pipe, tap } from 'rxjs';
+import { distinctUntilChanged, type Observable, pipe, tap } from 'rxjs';
+import { PoliciesApi } from '../../../core/data/policies-api';
 import { type AccountInsights, type Message } from '../../../core/models/account-insights.model';
 import { type Account } from '../../../core/models/account.model';
 import { type LoadStatus } from '../../../core/models/load-status.model';
@@ -14,6 +15,7 @@ import { type ExposureShare, type PolicyTotals } from './policy-aggregates';
 export class AccountFacade {
   private readonly store = inject(AccountStore);
   private readonly session = inject(SessionStore);
+  private readonly policiesApi = inject(PoliciesApi);
 
   readonly account: Signal<Account | null> = this.store.account;
   readonly policies: Signal<Policy[]> = this.store.policies;
@@ -41,6 +43,11 @@ export class AccountFacade {
 
   policy(id: number): Policy | undefined {
     return this.store.policies().find((policy) => policy.id === id);
+  }
+
+  /** Backs the policy form's async validator; stateless, so it bypasses the store. */
+  isPolicyNumberUnique(policyNo: string, excludeId?: number): Observable<boolean> {
+    return this.policiesApi.isPolicyNumberUnique(policyNo, excludeId);
   }
 
   savePolicy(command: SavePolicyCommand): void {

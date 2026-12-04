@@ -8,7 +8,7 @@
   [(group)]="grouping"
 >
   @if (facade.canEdit()) {
-    <a appButton size="sm" class="add" routerLink="policies/new">
+    <a appButton size="sm" class="add" routerLink="policies/new" scroll="manual">
       <app-icon name="plus" [size]="16" /> Add policy
     </a>
   }
@@ -124,6 +124,7 @@
                             class="menu-item"
                             cdkMenuItem
                             [routerLink]="['policies', policy.id, 'edit']"
+                            scroll="manual"
                           >
                             <app-icon name="pencil" [size]="16" /> Edit policy
                           </a>

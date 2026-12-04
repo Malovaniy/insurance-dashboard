@@ -19,7 +19,11 @@
             <p>Premium: {{ card.policy.premium | currency: 'USD' : 'symbol' : '1.0-2' }}</p>
             <p>Eff.Date: {{ card.policy.effective ? (card.policy.effective | date) : '---' }}</p>
             @if (facade.canEdit() && card.policy.id > 0) {
-              <a class="policy__edit" [routerLink]="['policies', card.policy.id, 'edit']">
+              <a
+                class="policy__edit"
+                [routerLink]="['policies', card.policy.id, 'edit']"
+                scroll="manual"
+              >
                 <span class="sr-only"
                   >Edit {{ card.policy.lob }} policy {{ card.policy.policyNo }}</span
                 >
@@ -29,7 +33,7 @@
         }
         @if (facade.canEdit()) {
           <li class="policy policy--add">
-            <a class="policy__add" routerLink="policies/new">
+            <a class="policy__add" routerLink="policies/new" scroll="manual">
               <app-icon name="plus" [size]="24" />
               Add policy
             </a>

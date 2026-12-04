@@ -1,7 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
 import { API_URL } from '../api/api-url';
+import { SKIP_ERROR_TOAST } from '../api/http-context';
 import { type Policy, type PolicyDraft } from '../models/policy.model';
 
 @Injectable({ providedIn: 'root' })
@@ -35,7 +36,11 @@ export class PoliciesApi {
     const params: Record<string, string | number> = { policyNo };
     if (excludeId !== undefined) params['excludeId'] = excludeId;
     return this.http
-      .get<{ unique: boolean }>(`${this.baseUrl}/policies/check-unique`, { params })
+      .get<{ unique: boolean }>(`${this.baseUrl}/policies/check-unique`, {
+        params,
+        // A failed lookup must not interrupt typing; the validator treats it as "unknown".
+        context: new HttpContext().set(SKIP_ERROR_TOAST, true),
+      })
       .pipe(map(({ unique }) => unique));
   }
 }

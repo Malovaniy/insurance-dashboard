@@ -1,0 +1,25 @@
+// Shared look for CDK overlays (the CDK only ships structural styles).
+
+.app-dialog-backdrop {
+  background: rgb(7 9 13 / 72%);
+  backdrop-filter: blur(2px);
+}
+
+.app-dialog-panel .cdk-dialog-container {
+  display: block;
+  max-height: inherit;
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-dialog-panel {
+    animation: dialog-in var(--duration-base) var(--easing);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

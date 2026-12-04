@@ -20,6 +20,17 @@ describe('roleGuard', () => {
         provideRouter([
           { path: 'dashboard', component: DashboardPage },
           { path: 'admin', component: AdminPage, canActivate: [roleGuard('underwriter')] },
+          {
+            path: 'accounts/1',
+            component: DashboardPage,
+            children: [
+              {
+                path: 'edit',
+                component: AdminPage,
+                canActivate: [roleGuard('underwriter', { fallback: 'parent' })],
+              },
+            ],
+          },
         ]),
       ],
     });
@@ -44,6 +55,15 @@ describe('roleGuard', () => {
     expect(TestBed.inject(ToastStore).toasts()[0]?.message).toContain(
       'requires the Underwriter role',
     );
+  });
+
+  it('can send viewers back to the parent page instead (dialog routes)', async () => {
+    TestBed.inject(SessionStore).setRole('viewer');
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/accounts/1/edit');
+
+    expect(TestBed.inject(Router).url).toBe('/accounts/1');
   });
 
   it('returns a UrlTree instead of navigating imperatively', () => {
