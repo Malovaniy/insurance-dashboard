@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 let nextCardId = 0;
 
@@ -29,7 +29,7 @@ let nextCardId = 0;
 export class Card {
   readonly heading = input<string>();
   /** Removes inner padding, e.g. for edge-to-edge tables. */
-  readonly flush = input(false);
+  readonly flush = input(false, { transform: booleanAttribute });
 
   protected readonly headingId = `card-heading-${nextCardId++}`;
 }

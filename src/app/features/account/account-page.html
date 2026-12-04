@@ -1,0 +1,66 @@
+<div class="page account">
+  <div class="intro">
+    <app-account-header [account]="account()" />
+    <app-needs-attention
+      [items]="attention()"
+      [status]="facade.insightsStatus()"
+      (retry)="facade.retryInsights()"
+    />
+  </div>
+
+  <section class="section" aria-labelledby="metrics-heading">
+    <h2 class="section-title" id="metrics-heading">Performance Metrics</h2>
+    <app-performance-metrics />
+  </section>
+
+  <section class="section" aria-labelledby="policy-cards-heading">
+    <h2 class="section-title" id="policy-cards-heading">Policies</h2>
+    <app-policy-cards />
+  </section>
+
+  <div class="status-row">
+    <section class="section" aria-labelledby="status-heading">
+      <h2 class="section-title" id="status-heading">Account Status</h2>
+      <app-card><app-account-status [stage]="account().stage" /></app-card>
+    </section>
+    <section class="section" aria-labelledby="compliance-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="compliance-heading">Compliance &amp; Documentation</h2>
+        <a class="text-link" routerLink="/documents">
+          See history <app-icon name="arrow-right" [size]="14" />
+        </a>
+      </div>
+      <app-card><app-compliance-checklist /></app-card>
+    </section>
+  </div>
+
+  <section class="section" id="account-details" aria-labelledby="details-heading">
+    <h2 class="section-title" id="details-heading">Account Details</h2>
+    @defer (on viewport; prefetch on idle) {
+      <app-card flush><app-decision-support /></app-card>
+    } @placeholder {
+      <app-skeleton height="40rem" radius="var(--radius-xl)" />
+    }
+  </section>
+
+  <section class="section" id="communication" aria-labelledby="communication-heading">
+    <h2 class="section-title" id="communication-heading">Communication</h2>
+    @defer (on viewport; prefetch on idle) {
+      <app-card flush><app-communication /></app-card>
+    } @placeholder {
+      <app-skeleton height="24rem" radius="var(--radius-xl)" />
+    }
+  </section>
+
+  <section class="section" id="policies" aria-labelledby="policies-heading">
+    <h2 class="section-title" id="policies-heading">Policies</h2>
+    @defer (on viewport; prefetch on idle) {
+      <app-card flush><app-policies-table /></app-card>
+    } @placeholder {
+      <app-skeleton height="20rem" radius="var(--radius-xl)" />
+    }
+  </section>
+</div>
+
+<!-- Policy create/edit dialog routes render here. -->
+<router-outlet />

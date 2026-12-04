@@ -1,0 +1,92 @@
+@let msg = message();
+
+<header class="head">
+  @if (msg.status === 'new') {
+    <app-badge>NEW</app-badge>
+  } @else if (msg.status === 'responded') {
+    <app-badge appearance="solid" class="badge--responded">Responded</app-badge>
+  }
+  <h3 class="subject" [id]="subjectId()">{{ msg.subject }}</h3>
+</header>
+
+<p class="meta">
+  {{ msg.author }} // <time [attr.datetime]="msg.sentAt">{{ msg.sentAt | date: 'MMM d' }}</time>
+</p>
+
+<p
+  class="body"
+  [attr.data-clamp]="expanded() ? null : clamp()"
+  [id]="'message-' + msg.id + '-body'"
+>
+  {{ msg.body }}
+</p>
+@if (collapsible()) {
+  <button
+    type="button"
+    class="text-link toggle"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="'message-' + msg.id + '-body'"
+    (click)="expanded.set(!expanded())"
+  >
+    {{ expanded() ? 'Show less' : 'Show more' }}
+  </button>
+}
+
+@if (msg.attachments) {
+  <span class="attachments">
+    <app-icon name="paperclip" [size]="14" />
+    {{ msg.attachments }} attachments
+  </span>
+}
+
+@if (lastReply(); as last) {
+  <p class="reply" [class.reply--sending]="last.id < 0">
+    <app-icon name="reply" [size]="14" />
+    <span>
+      <strong>{{ last.author }}</strong>
+      · {{ last.id < 0 ? 'Sending…' : (last.sentAt | date: 'MMM d') }}: {{ last.body }}
+    </span>
+  </p>
+}
+
+@if (replyOpen()) {
+  <form class="reply-form" [formGroup]="form" (ngSubmit)="send()" (keydown.escape)="closeReply()">
+    @let showError = submitted() && reply.invalid;
+    <label class="sr-only" [for]="'message-' + msg.id + '-reply'">Reply to {{ msg.subject }}</label>
+    <textarea
+      #replyField
+      rows="3"
+      placeholder="Write a reply…"
+      [id]="'message-' + msg.id + '-reply'"
+      formControlName="body"
+      [attr.maxlength]="maxLength"
+      [attr.aria-invalid]="showError"
+      [attr.aria-describedby]="showError ? errorId() : null"
+    ></textarea>
+    @if (showError) {
+      <p class="error" [id]="errorId()">
+        {{
+          reply.hasError('maxlength')
+            ? 'Keep the reply under ' + maxLength + ' characters.'
+            : 'Write a reply before sending.'
+        }}
+      </p>
+    }
+    <div class="actions">
+      <button type="submit" appButton size="sm" [loading]="sending()">Send</button>
+      <button
+        type="button"
+        appButton="ghost"
+        size="sm"
+        [disabled]="sending()"
+        (click)="closeReply()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+} @else if (canReply()) {
+  <button #replyButton type="button" appButton size="sm" class="reply-button" (click)="openReply()">
+    Reply<span class="sr-only"> to {{ msg.subject }}</span>
+  </button>
+}

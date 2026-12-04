@@ -1,0 +1,194 @@
+<app-list-toolbar
+  toolbarLabel="Policy tools"
+  searchLabel="Search policies"
+  [filterOptions]="filterOptions"
+  [groupOptions]="groupOptions"
+  [(search)]="search"
+  [(filter)]="status"
+  [(group)]="grouping"
+>
+  @if (facade.canEdit()) {
+    <a appButton size="sm" class="add" routerLink="policies/new">
+      <app-icon name="plus" [size]="16" /> Add policy
+    </a>
+  }
+</app-list-toolbar>
+
+@switch (facade.policiesStatus()) {
+  @case ('error') {
+    <app-error-state message="Policies could not be loaded." (retry)="facade.retryPolicies()" />
+  }
+  @default {
+    @let loading = facade.policiesStatus() !== 'success';
+    <div class="table-scroll">
+      <table class="data-table policies" [attr.aria-busy]="loading">
+        <caption class="sr-only">
+          Policies of
+          {{
+            facade.account()?.name
+          }}, with a totals row.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Eff. date</th>
+            <th scope="col">Exp. date</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="num">Expiring tech</th>
+            <th scope="col" class="num">Expiring premium</th>
+            <th scope="col" class="num">Renewal to tech</th>
+            <th scope="col" class="num">Renewal tech</th>
+            <th scope="col" class="num">Renewal premium</th>
+            <th scope="col" class="num">Rate change</th>
+            <th scope="col" class="center">Loss ratio</th>
+            <th scope="col" class="cell-actions"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+
+        @if (loading) {
+          <tbody>
+            @for (row of skeletonRows; track row) {
+              <tr aria-hidden="true">
+                <td><app-skeleton width="9rem" height="2rem" /></td>
+                <td [attr.colspan]="columnCount - 1"><app-skeleton /></td>
+              </tr>
+            }
+          </tbody>
+        } @else {
+          @for (group of groups(); track group.key) {
+            <tbody>
+              @if (group.label) {
+                <tr class="group-row">
+                  <th scope="rowgroup" [attr.colspan]="columnCount">
+                    {{ group.label }} · {{ group.items.length }}
+                  </th>
+                </tr>
+              }
+              @for (row of group.rows; track row.policy.id) {
+                @let policy = row.policy;
+                <tr [class.saving]="row.saving">
+                  <th scope="row" class="line" [attr.data-lob]="row.appearance.color">
+                    <span class="lob-icon" aria-hidden="true">
+                      <app-icon [name]="row.appearance.icon" [size]="14" [strokeWidth]="2.25" />
+                    </span>
+                    <span class="cell-primary">{{ policy.lob }}</span>
+                    <span class="cell-secondary">{{ policy.policyNo }}</span>
+                  </th>
+                  <td>{{ policy.effective ? (policy.effective | date) : 'Pending' }}</td>
+                  <td>{{ policy.expiration ? (policy.expiration | date) : 'Pending' }}</td>
+                  <td>
+                    <app-status-dot [tone]="row.statusTone">
+                      {{ row.saving ? 'Saving…' : policy.status }}
+                    </app-status-dot>
+                  </td>
+                  <td class="num">
+                    {{ policy.expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ policy.expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ policy.renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num">
+                    {{ policy.renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num strong">
+                    {{ policy.renewalPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td class="num" [class.alert]="row.rateAlert">
+                    {{ row.rateChange === null ? 'N/A' : row.rateChange.toFixed(1) + '%' }}
+                  </td>
+                  <td class="center">
+                    @if (policy.lossRatio === null) {
+                      N/A
+                    } @else {
+                      <app-badge [tone]="lossRatioTone(policy.lossRatio)"
+                        >{{ policy.lossRatio }}%</app-badge
+                      >
+                    }
+                  </td>
+                  <td class="cell-actions">
+                    @if (facade.canEdit() && !row.saving) {
+                      <button
+                        type="button"
+                        class="kebab"
+                        [cdkMenuTriggerFor]="rowMenu"
+                        [attr.aria-label]="'Actions for ' + policy.lob + ' ' + policy.policyNo"
+                      >
+                        <app-icon name="ellipsis-vertical" [size]="16" />
+                      </button>
+                      <ng-template #rowMenu>
+                        <div class="menu-panel" cdkMenu>
+                          <a
+                            class="menu-item"
+                            cdkMenuItem
+                            [routerLink]="['policies', policy.id, 'edit']"
+                          >
+                            <app-icon name="pencil" [size]="16" /> Edit policy
+                          </a>
+                        </div>
+                      </ng-template>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          } @empty {
+            <tbody>
+              <tr>
+                <td [attr.colspan]="columnCount">
+                  <app-empty-state
+                    icon="layers"
+                    title="No policies found"
+                    [message]="
+                      facade.policies().length
+                        ? 'Try a different search or filter.'
+                        : 'Add the first policy for this account.'
+                    "
+                  />
+                </td>
+              </tr>
+            </tbody>
+          }
+
+          @if (totals().count) {
+            <tfoot>
+              <tr>
+                <td colspan="3"></td>
+                <th scope="row" class="total-label">Total ({{ totals().count }})</th>
+                <td class="num">
+                  {{ totals().expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="num">
+                  {{ totals().expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="num">
+                  {{ totals().renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="num">
+                  {{ totals().renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="num">
+                  {{ totals().renewalPremium | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </td>
+                @let totalChange = totals().rateChange;
+                <td class="num">
+                  {{ totalChange === null ? 'N/A' : totalChange.toFixed(1) + '%' }}
+                </td>
+                <td class="center">
+                  @if (totals().lossRatio; as lossRatio) {
+                    <app-badge [tone]="lossRatioTone(lossRatio)">{{ lossRatio }}%</app-badge>
+                  } @else {
+                    N/A
+                  }
+                </td>
+                <td></td>
+              </tr>
+            </tfoot>
+          }
+        }
+      </table>
+    </div>
+  }
+}

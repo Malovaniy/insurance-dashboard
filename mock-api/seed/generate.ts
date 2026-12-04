@@ -563,7 +563,7 @@ const attention = accounts.flatMap((account) => [
     accountId: account.id,
     title: 'Marine Survey Required',
     detail: 'Scheduled for 06/12/2025',
-    linkLabel: 'Review details link',
+    linkLabel: 'Review details',
   },
   {
     id: attentionId++,
@@ -636,7 +636,7 @@ const messages = accounts.flatMap((account) => [
     accountId: account.id,
     subject: 'New Quote Request - Workers Comp Insurance',
     author: 'Sarah Chen',
-    sentAt: '2025-04-05T11:45:00Z',
+    sentAt: '2025-04-05T08:40:00Z',
     body: "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on the payroll information provided.",
     attachments: 3,
     status: 'new',
@@ -650,7 +650,7 @@ const messages = accounts.flatMap((account) => [
     sentAt: '2025-02-28T16:20:00Z',
     body: "Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please find the application, schedules and loss history attached.",
     attachments: 5,
-    status: 'responded',
+    status: 'read',
     replies: [],
   },
 ]);

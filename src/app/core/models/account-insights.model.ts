@@ -57,6 +57,9 @@ export interface MessageReply {
   sentAt: string;
 }
 
+export const MESSAGE_STATUSES = ['new', 'read', 'responded'] as const;
+export type MessageStatus = (typeof MESSAGE_STATUSES)[number];
+
 export interface Message {
   id: number;
   accountId: number;
@@ -65,7 +68,7 @@ export interface Message {
   sentAt: string;
   body: string;
   attachments: number;
-  status: 'new' | 'responded';
+  status: MessageStatus;
   replies: MessageReply[];
 }
 

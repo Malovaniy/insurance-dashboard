@@ -1,0 +1,111 @@
+<h3 class="title" id="winnability">Winnability</h3>
+
+@switch (facade.insightsStatus()) {
+  @case ('error') {
+    <app-error-state
+      message="Winnability insights could not be loaded."
+      (retry)="facade.retryInsights()"
+    />
+  }
+  @case ('success') {
+    @if (facade.winnability(); as winnability) {
+      <div class="tiles">
+        <section class="tile" aria-labelledby="overall-score">
+          <h4 class="tile__title" id="overall-score">Overall Score</h4>
+          <p class="score">
+            {{ winnability.score }}%
+            <app-winnability-dots [score]="winnability.score" showLabel outlined />
+          </p>
+        </section>
+
+        <section class="tile" aria-labelledby="historical-trend">
+          <h4 class="tile__title" id="historical-trend">Historical trend</h4>
+          <app-line-chart
+            label="Winnability score by month"
+            unit="%"
+            [points]="trend()"
+            [tickEvery]="2"
+            lastLabel="Now"
+          />
+        </section>
+
+        <section class="tile" aria-labelledby="position">
+          <h4 class="tile__title" id="position">Position</h4>
+          <ul class="position">
+            @for (row of position(); track row.label) {
+              <li class="position__row" [class.position__row--own]="row.own">
+                <app-progress-bar
+                  height="1rem"
+                  [label]="row.label"
+                  [value]="row.value"
+                  [valueText]="row.value + '%'"
+                />
+                <span>{{ row.label }}: {{ row.value }}%</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      @if (factors(); as factors) {
+        <div class="factors">
+          <section class="factor-card" data-direction="up" aria-labelledby="increasing">
+            <h4 class="factor-card__title" id="increasing">
+              <app-icon name="circle-arrow-up" [size]="24" />
+              Increasing Winnability
+            </h4>
+            <ol class="factor-list">
+              @for (factor of factors.increasing; track factor.label) {
+                <li class="factor">
+                  <span class="factor__rank" aria-hidden="true">{{ factor.rank }}</span>
+                  <span class="factor__label">{{ factor.label }}</span>
+                  <span class="factor__meter">
+                    <span
+                      class="factor__bar"
+                      aria-hidden="true"
+                      [style.--bar-width.%]="factor.width"
+                    ></span>
+                    <span class="factor__impact">{{ factor.impact | signedPercent }}</span>
+                  </span>
+                </li>
+              }
+            </ol>
+          </section>
+
+          <section class="factor-card" data-direction="down" aria-labelledby="decreasing">
+            <h4 class="factor-card__title" id="decreasing">
+              <app-icon name="circle-arrow-down" [size]="24" />
+              Decreasing Winnability
+            </h4>
+            <ol class="factor-list">
+              @for (factor of factors.decreasing; track factor.label) {
+                <li class="factor">
+                  <span class="factor__rank" aria-hidden="true">{{ factor.rank }}</span>
+                  <span class="factor__label">{{ factor.label }}</span>
+                  <span class="factor__meter">
+                    <span
+                      class="factor__bar"
+                      aria-hidden="true"
+                      [style.--bar-width.%]="factor.width"
+                    ></span>
+                    <span class="factor__impact">{{ factor.impact | signedPercent }}</span>
+                  </span>
+                </li>
+              }
+            </ol>
+          </section>
+        </div>
+      }
+
+      <app-recommendations />
+    }
+  }
+  @default {
+    <div class="tiles" aria-hidden="true">
+      <app-skeleton height="7.5rem" radius="var(--radius-lg)" />
+      <app-skeleton height="7.5rem" radius="var(--radius-lg)" />
+      <app-skeleton height="7.5rem" radius="var(--radius-lg)" />
+    </div>
+    <app-skeleton height="18rem" radius="var(--radius-lg)" />
+  }
+}

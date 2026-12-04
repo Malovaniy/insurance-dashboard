@@ -1,0 +1,53 @@
+<nav class="side" aria-label="Account insights">
+  @for (group of groups; track group.id) {
+    @let open = expanded().has(group.id);
+    <div class="group" [class.group--open]="open">
+      <button
+        type="button"
+        class="group__toggle"
+        [attr.aria-expanded]="open"
+        [attr.aria-controls]="'insights-' + group.id"
+        (click)="toggle(group.id)"
+      >
+        <span>{{ group.label }}</span>
+        <span class="group__count" [attr.aria-label]="group.panels.length + ' items'">{{
+          group.panels.length
+        }}</span>
+      </button>
+      @if (open) {
+        <ul class="group__panels" [id]="'insights-' + group.id">
+          @for (panel of group.panels; track panel.id) {
+            <li>
+              <button
+                type="button"
+                class="panel-link"
+                aria-controls="insight-panel"
+                [attr.aria-current]="selected() === panel.id ? 'true' : null"
+                (click)="select(panel.id)"
+              >
+                {{ panel.label }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</nav>
+
+<div class="content" id="insight-panel" aria-live="polite">
+  @if (selected() === 'winnability') {
+    <app-winnability-panel />
+  } @else {
+    <h3 class="content__title">{{ selectedPanel()?.label }}</h3>
+    <app-empty-state
+      icon="layers"
+      title="Coming soon"
+      message="This insight is outside the scope of the prototype. Winnability shows how a panel works."
+    >
+      <button type="button" class="text-link" (click)="select('winnability')">
+        Open Winnability <app-icon name="arrow-right" [size]="14" />
+      </button>
+    </app-empty-state>
+  }
+</div>

@@ -1,0 +1,113 @@
+@let account = facade.account();
+
+<article class="metric" aria-labelledby="metric-winnability">
+  <h3 class="metric__label" id="metric-winnability">
+    Winnability
+    <app-winnability-dots [score]="winnability().score" />
+  </h3>
+  <p class="metric__value">{{ winnability().label }}</p>
+  <a class="text-link metric__link" routerLink="." fragment="account-details">
+    See all factors <app-icon name="arrow-right" [size]="14" />
+  </a>
+</article>
+
+<article class="metric" aria-labelledby="metric-loss-ratio">
+  <h3 class="metric__label" id="metric-loss-ratio">Loss Ratio</h3>
+  @if (performance(); as performance) {
+    <p class="metric__value">
+      {{ account?.lossRatio }}%
+      <span class="metric__context">vs {{ performance.lossRatioTarget }}% target</span>
+    </p>
+    @if (showLossHistory()) {
+      <app-line-chart
+        id="loss-ratio-history"
+        label="Loss ratio by month"
+        unit="%"
+        [points]="lossHistory()"
+        [tickEvery]="2"
+        lastLabel="Now"
+      />
+    }
+    <button
+      type="button"
+      class="text-link metric__link"
+      aria-controls="loss-ratio-history"
+      [attr.aria-expanded]="showLossHistory()"
+      (click)="showLossHistory.set(!showLossHistory())"
+    >
+      {{ showLossHistory() ? 'Hide history' : 'View history' }}
+      <app-icon name="arrow-right" [size]="14" />
+    </button>
+  } @else if (insightsLoading()) {
+    <app-skeleton width="9rem" height="3rem" />
+  } @else {
+    <p class="metric__context">Not available.</p>
+  }
+</article>
+
+<article class="metric" aria-labelledby="metric-premium">
+  <h3 class="metric__label" id="metric-premium">Premium Growth</h3>
+  @if (performance(); as performance) {
+    <p class="metric__value">
+      {{ performance.premiumGrowth }}%
+      <span class="metric__context">YoY increase</span>
+    </p>
+    <p class="metric__sub">
+      {{ performance.premiumActual | compactCurrency }} vs
+      {{ performance.premiumTarget | compactCurrency }} Target
+    </p>
+    @if (showPremiumTarget()) {
+      <app-progress-bar
+        id="premium-target"
+        height="1rem"
+        label="Premium against target"
+        [value]="performance.premiumActual"
+        [max]="performance.premiumTarget"
+        [valueText]="
+          (performance.premiumActual | compactCurrency) +
+          ' of ' +
+          (performance.premiumTarget | compactCurrency)
+        "
+      />
+    }
+    <button
+      type="button"
+      class="text-link metric__link"
+      aria-controls="premium-target"
+      [attr.aria-expanded]="showPremiumTarget()"
+      (click)="showPremiumTarget.set(!showPremiumTarget())"
+    >
+      {{ showPremiumTarget() ? 'Hide trend' : 'View trend' }}
+      <app-icon name="arrow-right" [size]="14" />
+    </button>
+  } @else if (insightsLoading()) {
+    <app-skeleton width="11rem" height="3rem" />
+  } @else {
+    <p class="metric__context">Not available.</p>
+  }
+</article>
+
+<article class="metric metric--exposure" aria-labelledby="metric-exposure">
+  <h3 class="metric__label" id="metric-exposure">Exposure Distribution</h3>
+  @if (exposureLoading()) {
+    <app-skeleton height="4.5rem" />
+  } @else if (facade.exposure().length) {
+    <ul class="exposure">
+      @for (share of facade.exposure(); track share.lob) {
+        <li class="exposure__row">
+          <app-progress-bar
+            height="1.25rem"
+            [label]="share.lob + ' share of premium'"
+            [value]="share.percent"
+            [valueText]="share.percent + '%'"
+          />
+          <span class="exposure__label"
+            >{{ share.lob }}: <strong>{{ share.percent }}%</strong></span
+          >
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="metric__context">No primary policies yet.</p>
+  }
+</article>

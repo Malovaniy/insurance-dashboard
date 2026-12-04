@@ -1,0 +1,54 @@
+@switch (facade.policiesStatus()) {
+  @case ('error') {
+    <app-error-state message="Policies could not be loaded." (retry)="facade.retryPolicies()" />
+  }
+  @case ('success') {
+    @if (cards().length || facade.canEdit()) {
+      <ul class="track" aria-label="Policies of this account">
+        @for (card of cards(); track card.policy.id) {
+          <li
+            class="policy"
+            [attr.data-lob]="card.appearance.color"
+            [class.policy--pending]="card.policy.id < 0"
+          >
+            <h3 class="policy__title">
+              <app-icon [name]="card.appearance.icon" [size]="24" />
+              {{ card.policy.lob }}
+              <span class="sr-only">, {{ card.policy.policyNo }}</span>
+            </h3>
+            <p>Premium: {{ card.policy.premium | currency: 'USD' : 'symbol' : '1.0-2' }}</p>
+            <p>Eff.Date: {{ card.policy.effective ? (card.policy.effective | date) : '---' }}</p>
+            @if (facade.canEdit() && card.policy.id > 0) {
+              <a class="policy__edit" [routerLink]="['policies', card.policy.id, 'edit']">
+                <span class="sr-only"
+                  >Edit {{ card.policy.lob }} policy {{ card.policy.policyNo }}</span
+                >
+              </a>
+            }
+          </li>
+        }
+        @if (facade.canEdit()) {
+          <li class="policy policy--add">
+            <a class="policy__add" routerLink="policies/new">
+              <app-icon name="plus" [size]="24" />
+              Add policy
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-empty-state title="No policies yet" icon="layers" />
+    }
+  }
+  @default {
+    <ul class="track" aria-hidden="true">
+      @for (card of skeletonCards; track card) {
+        <li class="policy">
+          <app-skeleton width="10rem" height="1.5rem" />
+          <app-skeleton width="8rem" />
+          <app-skeleton width="8rem" />
+        </li>
+      }
+    </ul>
+  }
+}

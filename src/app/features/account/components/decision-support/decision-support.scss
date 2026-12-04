@@ -1,0 +1,110 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+
+  @include tablet-down {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-right: var(--space-6);
+  border-right: 1px dashed var(--color-text-subtle);
+
+  @include tablet-down {
+    padding: 0 0 var(--space-4);
+    border-right: 0;
+    border-bottom: 1px dashed var(--color-text-subtle);
+  }
+}
+
+.group {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+.group--open {
+  background: var(--color-surface-raised);
+}
+
+.group__toggle {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  text-align: left;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.group__count {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-sm);
+
+  .group--open & {
+    border: 1px solid var(--color-text);
+  }
+}
+
+.group__panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+}
+
+.panel-link {
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    color: var(--color-primary-hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-current='true'] {
+    color: var(--color-primary);
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+.content__title {
+  margin: 0 0 var(--space-4);
+  font-size: 3rem;
+  font-weight: 400;
+}

@@ -37,3 +37,24 @@
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+// Accent colour per line of business, set with `[attr.data-lob]` (see lobAppearance()).
+[data-lob='blue'] {
+  --lob-color: var(--color-primary);
+}
+
+[data-lob='green'] {
+  --lob-color: var(--color-success);
+}
+
+[data-lob='violet'] {
+  --lob-color: var(--color-violet);
+}
+
+[data-lob='yellow'] {
+  --lob-color: var(--color-warning);
+}
+
+[data-lob='red'] {
+  --lob-color: var(--color-danger-text);
+}

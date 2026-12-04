@@ -1,0 +1,38 @@
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    <li><a routerLink="/dashboard">Dashboard</a></li>
+    <li><a routerLink="/dashboard" fragment="my-accounts">Accounts</a></li>
+    <li>
+      <a aria-current="page" [routerLink]="['/accounts', account().id]">{{ account().name }}</a>
+    </li>
+  </ol>
+</nav>
+
+<div class="identity">
+  <span class="logo" aria-hidden="true"
+    ><app-icon name="ship" [size]="44" [strokeWidth]="1.75"
+  /></span>
+  <div class="details">
+    <h1 class="name">{{ account().name }}</h1>
+    <dl class="facts">
+      <div class="fact">
+        <dt class="sr-only">Address</dt>
+        <dd>
+          <address>{{ account().address.street }}<br />{{ account().address.city }}</address>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>Existing account</dt>
+        <dd class="tabular">{{ account().accountNo }}</dd>
+      </div>
+      <div class="fact">
+        <dt>Broker</dt>
+        <dd>{{ account().broker }}</dd>
+      </div>
+      <div class="fact">
+        <dt>Underwriter</dt>
+        <dd>{{ account().underwriter }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>
