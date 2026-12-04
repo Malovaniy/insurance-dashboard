@@ -56,9 +56,24 @@
       background: var(--color-surface-stripe);
     }
 
-    &:hover,
-    &:focus-within {
-      background-image: linear-gradient(rgb(59 130 246 / 10%), rgb(59 130 246 / 10%));
+    // The tint sits on the (transparent) cells so it layers over the zebra
+    // stripe and can transition.
+    > td,
+    > th {
+      transition: background-color var(--duration-fast) var(--easing);
+    }
+
+    // Hover, or keyboard focus on a control in the row (not mouse focus,
+    // which would leave the row lit after a click).
+    &:hover > :is(td, th),
+    &:has(:focus-visible) > :is(td, th) {
+      background-color: rgb(59 130 246 / 8%);
+    }
+
+    // Active row: its actions menu is open. Focus is inside the overlay then,
+    // so the state comes from the trigger's aria-expanded.
+    &:has([aria-expanded='true']) > :is(td, th) {
+      background-color: rgb(59 130 246 / 16%);
     }
   }
 
