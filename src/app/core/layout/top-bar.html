@@ -1,0 +1,21 @@
+<div class="bar page">
+  @if (currentUser.greeting(); as greeting) {
+    <p class="greeting">{{ greeting }}</p>
+  } @else {
+    <app-skeleton width="min(36rem, 60%)" height="2.5rem" />
+  }
+
+  <form class="search" role="search" (submit)="search($event, query.value)">
+    <label class="sr-only" for="global-search">Search accounts</label>
+    <input
+      #query
+      id="global-search"
+      type="search"
+      class="search__input"
+      placeholder="Search"
+      autocomplete="off"
+    />
+  </form>
+
+  <app-user-menu />
+</div>

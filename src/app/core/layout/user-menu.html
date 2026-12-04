@@ -1,0 +1,34 @@
+@let user = currentUser.user();
+<button
+  type="button"
+  class="avatar"
+  [cdkMenuTriggerFor]="menu"
+  [attr.aria-label]="'Account menu' + (user ? ' for ' + user.firstName + ' ' + user.lastName : '')"
+>
+  {{ user?.initials ?? '··' }}
+</button>
+
+<ng-template #menu>
+  <div class="menu" cdkMenu>
+    @if (user) {
+      <p class="menu__user">{{ user.firstName }} {{ user.lastName }}</p>
+    }
+    <p class="menu__label" id="role-group-label">Role</p>
+    <div cdkMenuGroup aria-labelledby="role-group-label">
+      @for (role of roles; track role) {
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="session.role() === role"
+          (cdkMenuItemTriggered)="selectRole(role)"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            session.role() === role ? '●' : ''
+          }}</span>
+          {{ roleLabels[role] }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>

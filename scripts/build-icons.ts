@@ -26,6 +26,7 @@ const ICONS = [
   'database',
   'ellipsis-vertical',
   'file-input',
+  'house',
   'inbox',
   'key-round',
   'layers',
