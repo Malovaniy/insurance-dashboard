@@ -5,7 +5,9 @@
   position: relative;
   max-height: var(--table-max-height, none);
   overflow: auto;
-  overscroll-behavior: contain;
+  // Keep horizontal swipes inside the table (no browser back gesture), but let
+  // vertical wheel/touch scrolling continue to the page at the table's edges.
+  overscroll-behavior-x: contain;
 }
 
 .data-table {

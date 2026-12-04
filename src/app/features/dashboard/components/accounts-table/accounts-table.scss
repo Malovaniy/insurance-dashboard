@@ -1,15 +1,22 @@
+@use 'mixins' as *;
+
 :host {
   display: block;
   min-width: 0;
 }
 
 .table-scroll {
-  --table-max-height: 70vh;
-
+  // No inner vertical scroll: the page scrolls, so the wheel works over the table.
   transition: opacity var(--duration-base) var(--easing);
 
   &.busy {
     opacity: 0.55;
+  }
+
+  // Where the table fits, drop the scroll container so the sticky header
+  // follows the page; narrower screens keep horizontal scrolling instead.
+  @include wide-up {
+    overflow: visible;
   }
 }
 
