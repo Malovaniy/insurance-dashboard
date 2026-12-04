@@ -1,33 +1,278 @@
 # Insurance Dashboard
 
-Angular 22 implementation of an underwriting **Dashboard** and **Account** screen (test assignment).
+An underwriting workspace built with Angular 22: a **Dashboard** with the underwriter's work queue, portfolio goals, market news and accounts, and an **Account** page with metrics, policies, winnability insights, broker communication and a full policies table.
 
-> Work in progress. See [`docs/plan.md`](docs/plan.md) for the implementation plan. Full documentation lands with the final milestone.
+- **Live demo:** _the Vercel URL is added here after the first deploy_
+- **Repository:** https://github.com/Malovaniy/insurance-dashboard
+- **Designs:** [`docs/design/dashboard.png`](docs/design/dashboard.png), [`docs/design/account.png`](docs/design/account.png)
 
-## Scripts
+**Try this in the demo**
 
-| Script              | Purpose                                                                      |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `npm start`         | Angular dev server on http://localhost:4200 (proxies `/api` to the mock API) |
-| `npm run start:api` | Mock REST API (json-server) on http://localhost:3001                         |
-| `npm run dev`       | Both of the above                                                            |
-| `npm run build`     | Production build                                                             |
-| `npm run lint`      | ESLint (TypeScript + templates)                                              |
-| `npm test`          | Unit tests (Vitest)                                                          |
-| `npm run e2e`       | End-to-end tests (Playwright)                                                |
+- Switch the role in the user menu (avatar, top right): **Underwriter** can edit, **Viewer** is read-only. Editing controls disappear for viewers and the policy form routes are guarded.
+- On the dashboard, filter, sort, group and page the accounts table, then reload the page or press Back. The state lives in the URL.
+- On an account, click **Add policy** and type `MC-2026-0212`. The async validator reports it as taken.
+- Save a policy whose number starts with `FAIL-` (for example `FAIL-2026-0001`). The mock API answers `500`: the optimistic row is rolled back and the form reopens with your entries.
 
-## Mock API
+---
 
-`npm run start:api` serves an in-memory [json-server](https://github.com/typicode/json-server/tree/v0) API under `http://localhost:3001/api`, seeded from `mock-api/db.json` (regenerate with `npm run seed`). The same Express app runs as a Vercel serverless function in production (`api/[...path].ts`), so the deployed app talks to a real HTTP API as well.
+## Tech stack
 
-| Endpoint                                                                                                                         | Notes                                                            |
-| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `GET /api/accounts?q=&status=&appetite=&_sort=&_order=&_page=&_limit=`                                                           | Filters, full-text search, sorting, pagination (`X-Total-Count`) |
-| `GET /api/policies?accountId=` · `POST/PATCH/DELETE /api/policies/:id`                                                           | Policies CRUD                                                    |
-| `GET /api/policies/check-unique?policyNo=&excludeId=`                                                                            | Async validator endpoint → `{ policyNo, unique }`                |
-| `GET /api/workQueue?queue=assigned\|pending\|referrals`                                                                          | Dashboard work queue                                             |
-| `GET /api/news`, `GET /api/portfolioGoals`, `GET /api/me`                                                                        | Dashboard widgets, current user                                  |
-| `GET /api/{performance,winnability,compliance}/:accountId`                                                                       | Account insights                                                 |
-| `GET /api/{attention,recommendations,messages}?accountId=` · `PATCH /api/recommendations/:id` · `POST /api/messages/:id/replies` | Account blocks                                                   |
+| Area      | Choice                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | **Angular 22.3**: standalone, zoneless, `OnPush`, new control flow, signal inputs/queries, `@defer`, functional guards/resolvers/interceptors         |
+| State     | **@ngrx/signals 22** SignalStore per feature + facade, `rxMethod` for effects                                                                         |
+| Async     | RxJS 7.8 (`switchMap`, `concatMap`, `exhaustMap`, `shareReplay`, `timer`)                                                                             |
+| UI        | Hand-written SCSS with design tokens; **@angular/cdk** for Dialog, Menu and Overlay; own SVG charts; Lucide icons as a generated sprite; Manrope font |
+| Forms     | Reactive Forms (typed), sync, cross-field and async validators                                                                                        |
+| Mock API  | **json-server 0.17** inside an Express app (in-memory DB): local server and a Vercel serverless function                                              |
+| Testing   | Vitest via `ng test` (63 unit/integration tests), **Playwright** e2e with axe-core accessibility checks                                               |
+| Tooling   | TypeScript 6 strict + `strictTemplates`, ESLint (angular-eslint, template a11y rules), Prettier, GitHub Actions, Vercel                               |
 
-Behaviour built in for demos: 300–700 ms latency (`MOCK_API_LATENCY` to change, `0` disables), `401` without the mock bearer token, `403` for writes with the viewer token, and `500` for any write whose policy number starts with `FAIL-` (shows optimistic rollback).
+## Running locally
+
+Requires Node 22.
+
+```bash
+npm ci
+npm run dev            # mock API on :3001 + app on http://localhost:4200
+```
+
+Or start each part separately:
+
+```bash
+npm run start:api      # mock API, http://localhost:3001/api
+npm start              # Angular dev server, proxies /api to the mock API
+```
+
+| Script                                            | Purpose                                                               |
+| ------------------------------------------------- | --------------------------------------------------------------------- |
+| `npm start` / `npm run start:api` / `npm run dev` | App, mock API, or both                                                |
+| `npm run build`                                   | Production build                                                      |
+| `npm run lint`                                    | ESLint for TypeScript and templates                                   |
+| `npm test`                                        | Unit and integration tests (Vitest)                                   |
+| `npm run e2e`                                     | Playwright. Starts the API and the app itself, or reuses running ones |
+| `npm run typecheck:api` / `npm run typecheck:e2e` | Type-check the mock API / e2e code                                    |
+| `npm run seed`                                    | Regenerate `mock-api/db.json` from `mock-api/seed/generate.ts`        |
+| `npm run icons`                                   | Rebuild the SVG icon sprite and the typed `IconName` union            |
+
+The first Playwright run on a new machine needs a browser: `npx playwright install chromium`.
+
+### Mock API
+
+`mock-api/app.ts` wraps json-server's router in Express and adds custom routes and middleware. It runs locally (`mock-api/server.ts`) and on Vercel (`api/[...path].ts`), so the deployed app also talks to a real HTTP API. The database is an in-memory copy of the seed: every start is deterministic, and nothing is written to disk.
+
+| Endpoint                                                                                                                         | Notes                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `GET /api/accounts?q=&status=&appetite=&_sort=&_order=&_page=&_limit=`                                                           | Search, filters, sorting, pagination (`X-Total-Count`) |
+| `GET /api/policies?accountId=` · `POST /api/policies` · `PATCH /api/policies/:id`                                                | Policies                                               |
+| `GET /api/policies/check-unique?policyNo=&excludeId=`                                                                            | Async validator endpoint → `{ policyNo, unique }`      |
+| `GET /api/workQueue?queue=assigned\|pending\|referrals`, `GET /api/news`, `GET /api/portfolioGoals`, `GET /api/me`               | Dashboard widgets, current user                        |
+| `GET /api/{performance,winnability,compliance}/:accountId`                                                                       | Account insights                                       |
+| `GET /api/{attention,recommendations,messages}?accountId=` · `PATCH /api/recommendations/:id` · `POST /api/messages/:id/replies` | Account blocks                                         |
+| `GET /api/health`                                                                                                                | Readiness probe (public)                               |
+
+Built-in demo behaviour:
+
+- 300–700 ms latency, so skeletons and cancellation are visible. `MOCK_API_LATENCY=0` disables it.
+- `401` without the mock bearer token.
+- `403` for writes made with the viewer token.
+- `500` for any write whose policy number starts with `FAIL-`.
+
+---
+
+## Architecture
+
+```
+src/app/
+├─ core/                   app-wide singletons
+│  ├─ api/                 API_URL token, auth + error interceptors, error → message mapping
+│  ├─ data/                typed HTTP clients (AccountsApi, PoliciesApi, MarketApi, …)
+│  ├─ models/              domain types (string unions from `as const` arrays)
+│  ├─ session/             SessionStore (mock role), CurrentUserStore, roleGuard
+│  ├─ notifications/       ToastStore + accessible toast outlet
+│  └─ layout/              shell (skip link, landmarks), top bar, main nav, user menu
+├─ shared/                 feature-agnostic building blocks
+│  ├─ ui/                  card, badge, button directive, tab group, paginator, list toolbar,
+│  │                       line chart, progress bar, winnability dots, skeleton, empty/error states, icon
+│  ├─ pipes/ utils/        compact currency, signed percent, tones, line-of-business appearance
+└─ features/               lazy-loaded, each with its own state
+   ├─ dashboard/           dashboard.routes.ts, data-access/ (store, facade, URL query), components/
+   └─ account/             account.routes.ts, resolvers, data-access/, components/, policy-form/
+```
+
+- **Lazy routes:**
+  - `/dashboard` and `/accounts/:id` are separate chunks.
+  - The policy dialog (`policies/new`, `policies/:policyId/edit`) is its own lazy child route.
+  - The lower account sections load with `@defer (on viewport)`.
+- **Resolver:** `accountResolver` prefetches the account. A malformed id or a `404` redirects to the dashboard (via `RedirectCommand`) with a toast. `accountTitleResolver` sets the tab title from the same cached request.
+- **Guard:** `roleGuard('underwriter', { fallback: 'parent' })` protects the policy form routes. A viewer following a deep link is sent back to the account page with an explanation. Other protected areas fall back to the dashboard.
+- **Components:**
+  - Only presentational inputs, or the feature **facade**: no component injects a store or `HttpClient`.
+  - Shared UI is generic and typed: `ListToolbar<F, G>` uses `model.required<F>()` for its filter and grouping.
+
+## State management: why SignalStore + facade
+
+The brief allows plain Signals or NgRx/ComponentStore. I used **`@ngrx/signals` SignalStore, provided per lazy route, behind a thin facade**:
+
+- **Signals all the way down.**
+  - Templates read signals, and derived values are `computed`: totals, counters, exposure split, winnability level, filtered and grouped lists.
+  - Nothing is recalculated by hand, and it fits zoneless change detection.
+- **Scoped, not global.**
+  - `DashboardStore` and `AccountStore` are in the route's `providers`, so they are created when the page opens and destroyed when it closes.
+  - That also cancels their in-flight requests.
+  - The only root-level state is the session role and the toast queue.
+- **RxJS where it matters.** `rxMethod` keeps request orchestration in RxJS, which the brief grades: cancellation, ordering and debouncing. Signals remain the read model.
+- **The facade is the component API.**
+  - It exposes read-only signals and intent methods (`savePolicy`, `applyRecommendation`, `reply`, `retry…`).
+  - Components never call `select`, `patchState` or store internals, so the store can be refactored or replaced without touching templates.
+  - The facade can also combine stores: `AccountFacade` adds `canEdit` from the session.
+- **Why not classic NgRx (actions/reducers/effects)?** It is heavier than this app needs. And why not bare signals in services? You end up re-inventing `patchState`, `rxMethod` and lifecycle hooks.
+
+**URL as the source of truth (dashboard).**
+
+- The accounts query (`q`, `status`, `appetite`, `sort`, `dir`, `page`, `size`, `group`) and the work queue tab live in query params.
+- The facade parses them into a typed query: unknown values fall back to defaults.
+- The store loads whenever the parsed query changes.
+- Reload, Back/Forward and shared links all restore the exact view. Search typing is debounced before it touches the URL.
+
+## Data fetching, caching and errors
+
+| Concern            | Implementation                                                                                                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Last request wins  | Every read goes through `rxMethod(switchMap(...))`: a newer query cancels the previous request (dashboard table, work-queue tabs, account sections).                                                            |
+| Caching / dedupe   | `shareReplay({ bufferSize: 1, refCount: false })` for reference data (news, portfolio goals) and a per-id account cache. The resolver and the title resolver share one request. Failed requests are not cached. |
+| Ordered writes     | Optimistic writes use `concatMap`: saves, recommendation toggles and replies reach the server in order.                                                                                                         |
+| Optimistic updates | Each write applies a change immediately: a temp row with a negative id is marked "Saving…" and its edit actions are hidden. The server copy then replaces it, or **exactly that change** is rolled back.        |
+| Submit             | The policy form uses `exhaustMap`: a submit made while the uniqueness check is still running waits for it instead of firing twice.                                                                              |
+| Async validation   | `policyNumberUnique` debounces with an RxJS `timer(400)`. Angular cancels stale validations, so only the last value reaches the API. Lookup failures don't block the form; the server still decides on save.    |
+| Auth               | `authHeaderInterceptor` adds `Authorization: Bearer mock-<role>-token`.                                                                                                                                         |
+| Errors             | `httpErrorInterceptor` maps status codes to friendly toasts (offline, 401, 403, 404, 409, 4xx, 5xx). Requests whose UI renders its own error opt out with the `SKIP_ERROR_TOAST` context token.                 |
+| UI states          | Every section has loading (skeletons), empty and error (with **Try again**) states, driven by a `LoadStatus` union per slice.                                                                                   |
+| Subscriptions      | Components hold no manual subscriptions except the policy form's submit stream and the dialog route, both using `takeUntilDestroyed`. Store effects end with the store's injector.                              |
+| No timers          | `setTimeout`/`setInterval` are banned by ESLint. Toast dismissal, debouncing, mock latency and the validator delay all use RxJS.                                                                                |
+
+## Forms
+
+The policy form is a CDK Dialog opened by a **route**, so it has a URL: it can be deep-linked and reloaded, and Back closes it.
+
+- **Validators:**
+  - Required fields.
+  - Policy number format (`AA-2026-0001`, case-insensitive, normalised on save).
+  - A cross-field date rule: both dates are required unless the policy is _Pending_, and expiration must be after effective.
+  - Minimums on money fields and a range for the loss ratio.
+  - An **async uniqueness check**; edits exclude their own id.
+- **Error UX:**
+  - Errors show after blur or submit. A server-confirmed duplicate shows as soon as the check returns.
+  - Each error is linked to its field with `aria-describedby` and marked `aria-invalid`.
+  - A summary near the submit button counts the fields that need attention.
+  - After a failed submit, focus moves to the first invalid field.
+  - A spinner and "Checking availability…" show while the check runs.
+- **Optimistic flow:** the dialog closes immediately and the table and cards show the new row. If the server rejects the save, the row is rolled back and the dialog reopens with the user's entries and an explanation.
+- The broker reply form in Communication is a smaller reactive form with the same patterns.
+
+Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, and Signal Forms are still experimental. In a zoneless app, form state that is not a signal must still reach the view: the dialog bridges `form.events` into a signal and derives its error messages from that.
+
+## UI, accessibility and responsiveness
+
+- **Layout:** desktop from 1280 px (the design is 1920) and tablet from 768 px. Wide tables and card rows scroll horizontally inside their own region, never the page.
+- **Keyboard:**
+  - A skip link and landmarks.
+  - Visible focus rings everywhere.
+  - Roving tab focus in tab groups.
+  - CDK menus with arrow keys and focus return.
+  - The dialog traps focus and restores it to the trigger.
+  - Scrollable regions are focusable.
+  - Sticky table headers.
+  - Row hover and focus-within highlighting.
+- **Semantics:**
+  - Real tables with row headers, `aria-sort`, live result counts.
+  - `role="meter"` for goal gauges.
+  - Charts are `figure`s with an accessible data table.
+  - Steppers use `aria-current="step"`.
+  - Toasts are announced politely.
+- **Colour contrast:** checked with axe (WCAG 2.2 AA). The design's brand blue `#3b82f6` behind white text measures 3.4:1, so filled surfaces use `#2563eb` and text links use `#60a5fa`. The look is the same, but the colours pass AA.
+- **Motion:** `prefers-reduced-motion` disables animations and route view transitions.
+- **Automated a11y checks:** the e2e suite runs axe on the dashboard and the account page and expects zero violations.
+
+## Testing
+
+- **Unit and integration:** 63 tests in 17 files (`npm test`).
+  - Stores: optimistic add, edit and rollback; recommendation rollback; last-request-wins.
+  - Facade: URL ↔ query sync.
+  - Query parsing and serialising.
+  - Interceptors: auth header, error toasts and opt-out.
+  - Role guard, including the parent fallback.
+  - Account resolver: success, 404 and malformed id.
+  - Policy validators: format, debounced uniqueness, own number on edit, dates.
+  - Policy dialog: inline errors, submit during async check, restored draft.
+  - List filters, aggregates, pipes, toast store.
+  - Accounts table and tab group components.
+- **E2E (Playwright):** `e2e/policy-flow.spec.ts`
+  1. Dashboard → account, rejected duplicate number, adding a policy, row and total update.
+  2. `FAIL-` save: rollback and the form restored.
+  3. Viewer redirected from the form route.
+  4. axe audit of both pages.
+- **CI:** `.github/workflows/ci.yml` runs on every PR and every push to `main` in two parallel jobs:
+  - lint, type-check of the API, unit tests and build;
+  - Playwright e2e, which uploads the HTML report on failure.
+
+## Deployment
+
+Vercel builds the app (`vercel.json`) and serves `dist/insurance-dashboard/browser` with an SPA fallback. `/api/*` is handled by the serverless function in `api/[...path].ts`, which mounts the same mock API.
+
+The mock database lives in each function instance's memory. Changes made in the demo last until that instance is recycled, and they are not shared between instances.
+
+## Deviations from the design
+
+- **Typos fixed:** "Prorerty" → Property, "DESICION" → Decision, "Review details link" → Review details, `client&#39;s` → client's. Dates use one format, `MM/dd/yyyy`.
+- **Policies table totals are computed from the rows.** The design shows a total rate change of 6.9% and a loss ratio of 58.3%, but these cannot be derived from its own rows. Here they are premium-weighted from the data: 5.4% and 41.7% for the seed.
+- **Exposure Distribution** bars are proportional to the real percentages. In the design they are drawn freehand.
+- **Contrast:** as described above, the blue fills and links are slightly adjusted. The red rate-change text uses `#f07171` instead of `#cc0101`, which fails on the dark background. Secondary grey text is slightly lighter.
+- **Message states:** the design shows a message with a Reply button but no "New" badge, which two states cannot express. Messages therefore have three states: `new`, `read` and `responded`.
+
+## Done, not done, next steps
+
+**Done.** Everything in "What needs to be implemented" and in Required Features A–H:
+
+- both screens;
+- lazy routes, URL state, resolver and guard;
+- interceptors, `switchMap`/`shareReplay`, loading/empty/error states;
+- SignalStore + facade with derived state;
+- reactive form with sync, cross-field and async validation, plus optimistic update and rollback;
+- responsive desktop/tablet layout and accessibility;
+- SVG charts;
+- unit, e2e and accessibility tests;
+- CI and hosting.
+
+**Not done / trade-offs**
+
+- Navigation targets outside the two screens (Brokers, Submissions, Organizations, Goals & Rules, Admin, Documents) are "Coming soon" pages. In Account Details only the **Winnability** panel is built; the other insight panels show a placeholder.
+- Authentication is a mock role kept in `localStorage`; there is no login.
+- Policies can be added and edited but not deleted. The API supports it, but the design has no delete action.
+- Phones (< 768 px) are usable but not specifically designed.
+- Closing a dirty form does not ask for confirmation.
+
+**Next steps**
+
+- Migrate the policy form to **Signal Forms** once stable, which removes the `form.events` → signal bridge.
+- Use `httpResource` for simple read-only widgets.
+- Visual regression tests (Playwright screenshots against the design) and component tests with Angular Testing Library.
+- Optimistic concurrency (ETag / `409`) for policy edits.
+- i18n and locale-aware formatting.
+- A real backend or MSW for persistent demo data.
+
+## AI and tools used
+
+- **Claude Code** (Anthropic) was used as an AI pair programmer for the whole implementation. It helped with:
+  - analysing the brief and the SVG designs, and planning the architecture;
+  - writing components, stores, the mock API and tests;
+  - visual checks: Playwright scripts that screenshot the app next to the design renders;
+  - accessibility audits (axe) and this README.
+
+  Every step was reviewed and approved before it was committed.
+
+- **Angular CLI** and the official Angular AI skills (`angular-developer`, `angular-new-app`) were used to follow current Angular 22 conventions.
+- **Lucide** icons, built into a sprite by `scripts/build-icons.ts`.
+- **json-server**, **axe-core**, **Playwright**.
+
+No Figma-to-code or design-to-code generators were used. The markup and styles are written by hand against the design renders.
