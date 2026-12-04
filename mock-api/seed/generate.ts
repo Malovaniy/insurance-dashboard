@@ -329,6 +329,17 @@ const policies: SeedPolicy[] = [
     55,
   ),
   designPolicy(103, 'Workers Comp', 'WC-2026-2371', null, [0, 0, 73_500, 75_000, 75_000], null),
+  // The design's cards also show a pending Property quote with no effective date. It is an
+  // excess layer, so the exposure split keeps the design's 71.4 / 20 / 8.6.
+  designPolicy(
+    103,
+    'Property',
+    'PR-2026-3184',
+    null,
+    [0, 0, 63_500, 64_200, 64_829.83],
+    null,
+    true,
+  ),
   designPolicy(
     103,
     'Umbrella',
