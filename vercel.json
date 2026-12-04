@@ -4,9 +4,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/insurance-dashboard/browser",
   "functions": {
-    "api/[...path].ts": {
+    "api/index.ts": {
       "includeFiles": "mock-api/**"
     }
   },
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

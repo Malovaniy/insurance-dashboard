@@ -1,0 +1,16 @@
+// Used by Vercel to compile the serverless function. The package has no
+// "type": "module", so NodeNext emits CommonJS, which is what Node runs here.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "..",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts", "../mock-api/*.ts"]
+}

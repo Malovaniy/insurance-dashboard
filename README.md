@@ -59,7 +59,7 @@ The first Playwright run on a new machine needs a browser: `npx playwright insta
 
 ### Mock API
 
-`mock-api/app.ts` wraps json-server's router in Express and adds custom routes and middleware. It runs locally (`mock-api/server.ts`) and on Vercel (`api/[...path].ts`), so the deployed app also talks to a real HTTP API. The database is an in-memory copy of the seed: every start is deterministic, and nothing is written to disk.
+`mock-api/app.ts` wraps json-server's router in Express and adds custom routes and middleware. It runs locally (`mock-api/server.ts`) and on Vercel (`api/index.ts`), so the deployed app also talks to a real HTTP API. The database is an in-memory copy of the seed: every start is deterministic, and nothing is written to disk.
 
 | Endpoint                                                                                                                         | Notes                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -218,7 +218,7 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
 
 ## Deployment
 
-Vercel builds the app (`vercel.json`) and serves `dist/insurance-dashboard/browser` with an SPA fallback. `/api/*` is handled by the serverless function in `api/[...path].ts`, which mounts the same mock API.
+Vercel builds the app (`vercel.json`) and serves `dist/insurance-dashboard/browser` with an SPA fallback. `/api/*` is handled by the serverless function in `api/index.ts`, which mounts the same mock API.
 
 The mock database lives in each function instance's memory. Changes made in the demo last until that instance is recycled, and they are not shared between instances.
 

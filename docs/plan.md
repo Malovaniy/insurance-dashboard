@@ -52,7 +52,7 @@ Typos fixed: "Prorerty" → Property, "DESICION" → Decision, "Meduim" → Medi
 ```
 insurance-dashboard/
 ├─ .github/workflows/ci.yml
-├─ api/[...path].ts                 # Vercel function → mock-api/app
+├─ api/index.ts                      # Vercel function → mock-api/app
 ├─ mock-api/
 │  ├─ db.json                       # seed (extended)
 │  ├─ app.ts                        # express + json-server router + middlewares
@@ -164,7 +164,7 @@ Each task ends green on `npm run lint && npm test && npm run build` and is one m
 
 **Task 2: Mock API**
 
-- Files: `mock-api/*`, `api/[...path].ts`, `vercel.json`, `proxy.conf.json`.
+- Files: `mock-api/*`, `api/index.ts`, `vercel.json`, `proxy.conf.json`.
 - Interfaces produced: endpoints table above.
 - Smoke check: `curl :3001/api/accounts?_page=1&_limit=5 -i` shows `X-Total-Count`; `check-unique` returns `{unique:false}` for `PL-2025-0001`.
 
