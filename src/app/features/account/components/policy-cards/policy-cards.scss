@@ -37,14 +37,6 @@
   p {
     margin: 0;
   }
-
-  &:has(.policy__edit):hover {
-    background: var(--color-surface-raised);
-  }
-
-  &:focus-within {
-    box-shadow: var(--focus-ring);
-  }
 }
 
 .policy--pending {

@@ -52,10 +52,6 @@
     &:focus-within {
       background: rgb(59 130 246 / 8%);
     }
-
-    &:focus-within {
-      box-shadow: inset 3px 0 0 var(--color-primary);
-    }
   }
 
   .group-row th {
