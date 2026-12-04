@@ -227,7 +227,7 @@ The mock database lives in each function instance's memory. Changes made in the 
 
 - **Typos fixed:** "Prorerty" → Property, "DESICION" → Decision, "Review details link" → Review details, `client&#39;s` → client's. Dates use one format, `MM/dd/yyyy`.
 - **Policies table totals are computed from the rows.** The design shows a total rate change of 6.9% and a loss ratio of 58.3%, but these cannot be derived from its own rows. Here they are premium-weighted from the data: 5.4% and 41.7% for the seed.
-- **Policy cards and the table show the same policies.** The design's cards include a _Property_ policy ($64,829.83) that is missing from the design's own table. Here both blocks read from one source, so the account has four policies everywhere. The cards row also gets an **Add policy** tile for underwriters.
+- **Policy cards and the table show the same policies.** The design's cards include a pending _Property_ policy ($64,829.83) that is missing from the design's own table. Here both blocks read from one source, so the Property quote also appears in the table and the total counts five policies. It is seeded as an excess layer, so the exposure split stays at the design's 71.4% / 20% / 8.6%. Underwriters add policies from the **Add policy** button above the policies table.
 - **Account logo:** the design uses a company logo image. Without a real asset, the app shows a line-of-business icon in the same white circle.
 - **Exposure Distribution** bars are proportional to the real percentages. In the design they are drawn freehand.
 - **Contrast:** as described above, the blue fills and links are slightly adjusted. The red rate-change text uses `#f07171` instead of `#cc0101`, which fails on the dark background. Secondary grey text is slightly lighter.

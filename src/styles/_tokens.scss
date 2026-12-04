@@ -8,14 +8,15 @@
   --color-surface: #1e2233;
   --color-surface-raised: #252a3d;
   --color-surface-sunken: #0c0f17;
-  --color-surface-header: #252A3D;
+  --color-surface-stripe: #232838;
+  --color-surface-header: #252a3d;
   --color-border: #313b54;
   --color-border-subtle: #293245;
 
   // Text
   --color-text: #e5e7eb;
-  --color-text-secondary: #94A3B8;
-  --color-text-muted: #8A8C98;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #9193a0; // design #8a8c98, lifted to 4.5:1 on striped rows
   --color-text-subtle: #9c9dab; // 4.9:1 on raised surfaces
   --color-text-inverse: #f5f7fa;
 

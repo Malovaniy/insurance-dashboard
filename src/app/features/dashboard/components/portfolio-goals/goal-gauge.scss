@@ -10,7 +10,8 @@
 
 .gauge {
   position: relative;
-  padding: 1.75rem 0 2rem;
+  // Matches the design's rhythm: target label above, caption and air below.
+  padding: 2.5rem 0 2rem;
 }
 
 .track {
@@ -45,10 +46,15 @@
   font-weight: 700;
   padding: 0 0.375rem;
   line-height: 1.125rem;
-  color: var(--color-text-inverse);
-  // A dark chip keeps the label readable over any zone colour.
+  // Dark text on the light green / yellow zones and white on red keep the
+  // label at 4.5:1 without the design's white-on-green (2.3:1).
+  color: var(--color-bg-deep);
   white-space: nowrap;
   transform: translate(-50%, -50%);
+
+  &[data-tone='bad'] {
+    color: var(--color-text-inverse);
+  }
 }
 
 .target,
@@ -63,7 +69,7 @@
 }
 
 .target {
-  top: 0.35rem;
+  top: 0.9rem;
   color: var(--color-text-subtle);
 }
 

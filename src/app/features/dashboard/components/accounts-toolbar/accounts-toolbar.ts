@@ -98,6 +98,8 @@ export class AccountsToolbar {
   protected readonly statuses = ACCOUNT_STATUSES;
   protected readonly appetites = APPETITES;
   protected readonly sortFields = ACCOUNT_SORT_FIELDS;
+  /** Picking a direction before a column sorts by the first column (account name). */
+  protected readonly defaultSortField = ACCOUNT_SORT_FIELDS[0];
   protected readonly sortLabels = ACCOUNT_SORT_LABELS;
   protected readonly groupings = GROUPINGS;
   protected readonly filterPositions = FILTER_POSITIONS;

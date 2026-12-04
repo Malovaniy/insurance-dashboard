@@ -62,7 +62,7 @@ const SKELETON_ITEMS = [1, 2, 3] as const;
       padding: var(--space-4) var(--space-5);
       background: var(--color-surface);
       border: 1px solid var(--color-warning);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
     }
     .title {
       display: flex;
@@ -75,8 +75,8 @@ const SKELETON_ITEMS = [1, 2, 3] as const;
     }
     .items {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-      gap: var(--space-4) var(--space-6);
+      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+      gap: var(--space-4);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -87,10 +87,10 @@ const SKELETON_ITEMS = [1, 2, 3] as const;
       gap: 0.125rem;
     }
     .item__title {
-      font-size: var(--font-size-md);
+      font-size: clamp(var(--font-size-md), 0.94vw, var(--font-size-lg));
     }
     .item__detail {
-      font-size: var(--font-size-xs);
+      font-size: var(--font-size-sm);
       color: var(--color-text-subtle);
     }
     .text-link {

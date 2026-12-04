@@ -80,8 +80,8 @@ const PADDING = 3;
     }
     .ticks {
       position: relative;
-      height: 1rem;
-      font-size: var(--font-size-xs);
+      height: 1.25rem;
+      font-size: var(--font-size-sm);
       color: var(--color-text-muted);
     }
     .tick {

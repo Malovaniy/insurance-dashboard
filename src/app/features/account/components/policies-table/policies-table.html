@@ -67,12 +67,15 @@
               @for (row of group.rows; track row.policy.id) {
                 @let policy = row.policy;
                 <tr [class.saving]="row.saving">
-                  <th scope="row" class="line" [attr.data-lob]="row.appearance.color">
-                    <span class="lob-icon" aria-hidden="true">
-                      <app-icon [name]="row.appearance.icon" [size]="14" [strokeWidth]="2.25" />
-                    </span>
-                    <span class="cell-primary">{{ policy.lob }}</span>
-                    <span class="cell-secondary">{{ policy.policyNo }}</span>
+                  <th scope="row">
+                    <!-- Grid on an inner box: a grid <th> stops being a table cell and loses the row height. -->
+                    <div class="line" [attr.data-lob]="row.appearance.color">
+                      <span class="lob-icon" aria-hidden="true">
+                        <app-icon [name]="row.appearance.icon" [size]="14" [strokeWidth]="2.25" />
+                      </span>
+                      <span class="cell-primary">{{ policy.lob }}</span>
+                      <span class="cell-secondary">{{ policy.policyNo }}</span>
+                    </div>
                   </th>
                   <td>{{ policy.effective ? (policy.effective | date) : 'Pending' }}</td>
                   <td>{{ policy.expiration ? (policy.expiration | date) : 'Pending' }}</td>

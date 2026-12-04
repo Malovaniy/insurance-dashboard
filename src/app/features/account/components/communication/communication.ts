@@ -90,6 +90,7 @@ const SKELETON_CARDS = [1, 2, 3, 4] as const;
     .messages {
       columns: 2 22rem;
       column-gap: var(--space-4);
+      padding: var(--space-2) var(--space-3) 0;
     }
     .messages > * {
       margin-bottom: var(--space-4);

@@ -4,6 +4,7 @@
 
 .accounts {
   gap: var(--space-5);
-  padding: var(--space-4) var(--space-6) var(--space-8);
+  // The design insets this card's content a little more on the left (34px).
+  padding: var(--space-4) var(--space-6) var(--space-8) clamp(var(--space-6), 1.8vw, 2.125rem);
   scroll-margin-top: var(--space-6);
 }

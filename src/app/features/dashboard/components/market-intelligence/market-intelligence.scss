@@ -26,7 +26,7 @@
 .news__item {
   display: flex;
   gap: var(--space-3);
-  padding-block: var(--space-2) var(--space-3);
+  padding-block: 0.375rem;
   border-bottom: 1px solid var(--color-border);
 
   &:first-child {
@@ -56,7 +56,7 @@
 
 .news__title {
   font-size: var(--font-size-md);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .skeleton {

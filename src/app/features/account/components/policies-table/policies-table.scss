@@ -1,6 +1,9 @@
 @use 'mixins' as *;
 
 :host {
+  // The account policies table has taller rows than the dashboard tables (67px).
+  --table-row-height: 4.1875rem;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
