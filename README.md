@@ -101,7 +101,7 @@ src/app/
 ```
 
 - **Lazy routes:**
-  - `/dashboard` and `/accounts/:id` are separate chunks.
+  - `/dashboard`, `/accounts` (the accounts list) and `/accounts/:id` (account details) are separate chunks. The list page reuses the dashboard's accounts block, store and facade, so both share the same URL-synced filters; every row opens the details page.
   - The policy dialog (`policies/new`, `policies/:policyId/edit`) is its own lazy child route.
   - The lower account sections load with `@defer (on viewport)`.
 - **Resolver:** `accountResolver` prefetches the account. A malformed id or a `404` redirects to the dashboard (via `RedirectCommand`) with a toast. `accountTitleResolver` sets the tab title from the same cached request.
@@ -128,7 +128,7 @@ The brief allows plain Signals or NgRx/ComponentStore. I used **`@ngrx/signals` 
   - The facade can also combine stores: `AccountFacade` adds `canEdit` from the session.
 - **Why not classic NgRx (actions/reducers/effects)?** It is heavier than this app needs. And why not bare signals in services? You end up re-inventing `patchState`, `rxMethod` and lifecycle hooks.
 
-**URL as the source of truth (dashboard).**
+**URL as the source of truth (dashboard and Accounts list).**
 
 - The accounts query (`q`, `status`, `appetite`, `sort`, `dir`, `page`, `size`, `group`) and the work queue tab live in query params.
 - The facade parses them into a typed query: unknown values fall back to defaults.

@@ -1,5 +1,4 @@
-import { inject } from '@angular/core';
-import { Router, type Routes } from '@angular/router';
+import { type Routes } from '@angular/router';
 import { Shell } from './core/layout/shell';
 import { roleGuard } from './core/session/role-guard';
 
@@ -17,10 +16,10 @@ export const routes: Routes = [
         loadChildren: () => import('./features/dashboard/dashboard.routes'),
       },
       {
-        // There is no separate accounts list in scope: it lives on the dashboard.
         path: 'accounts',
         pathMatch: 'full',
-        redirectTo: () => inject(Router).createUrlTree(['/dashboard'], { fragment: 'my-accounts' }),
+        title: 'Accounts',
+        loadChildren: () => import('./features/dashboard/accounts.routes'),
       },
       {
         path: 'accounts/:id',

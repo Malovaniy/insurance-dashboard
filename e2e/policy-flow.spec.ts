@@ -36,8 +36,16 @@ async function fillRequiredPolicyFields(page: Page, policyNo: string): Promise<v
 }
 
 test.describe('policy management', () => {
-  test('an underwriter adds a policy from the dashboard flow', async ({ page }) => {
+  test('an underwriter finds an account and adds a policy', async ({ page }) => {
     await page.goto('/dashboard');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await nav.getByRole('link', { name: 'Accounts' }).click();
+    await expect(page).toHaveURL('/accounts');
+    await expect(nav.getByRole('link', { name: 'Accounts' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
     await page
       .getByRole('link', { name: /Maritime Logistics Corp/ })
       .first()

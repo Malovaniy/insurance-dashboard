@@ -1,7 +1,7 @@
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumbs">
     <li><a routerLink="/dashboard">Dashboard</a></li>
-    <li><a routerLink="/dashboard" fragment="my-accounts">Accounts</a></li>
+    <li><a routerLink="/accounts">Accounts</a></li>
     <li>
       <a aria-current="page" [routerLink]="['/accounts', account().id]">{{ account().name }}</a>
     </li>

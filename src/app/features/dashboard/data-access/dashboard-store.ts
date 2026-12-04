@@ -1,13 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { tapResponse } from '@ngrx/operators';
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
+import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap, tap } from 'rxjs';
 import { AccountsApi } from '../../../core/data/accounts-api';
@@ -134,12 +127,11 @@ export const DashboardStore = signalStore(
   ),
   withMethods((store) => ({
     reloadAccounts: () => store.loadAccounts(store.accountsQuery()),
-  })),
-  withHooks({
-    onInit(store) {
+    /** Dashboard-only widgets; the Accounts page shares this store without them. */
+    loadOverview: () => {
       store.loadWorkQueue();
       store.loadGoals();
       store.loadNews();
     },
-  }),
+  })),
 );

@@ -84,6 +84,7 @@ describe('DashboardStore', () => {
       { id: 3, queue: 'referrals' },
     ] as WorkItem[];
 
+    store.loadOverview();
     backend.expectOne((r) => r.url === '/api/workQueue').flush(items);
 
     expect(store.queueCounts()).toEqual({ assigned: 2, pending: 0, referrals: 1 });

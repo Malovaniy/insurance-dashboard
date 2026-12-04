@@ -16,13 +16,10 @@ export class TopBar {
   protected readonly currentUser = inject(CurrentUserStore);
   private readonly router = inject(Router);
 
-  /** Global search jumps to the dashboard's account list with the query applied. */
+  /** Global search opens the Accounts list with the query applied. */
   protected search(event: SubmitEvent, query: string): void {
     event.preventDefault();
     const q = query.trim();
-    void this.router.navigate(['/dashboard'], {
-      queryParams: { q: q || null, page: null },
-      fragment: 'my-accounts',
-    });
+    void this.router.navigate(['/accounts'], { queryParams: { q: q || null } });
   }
 }

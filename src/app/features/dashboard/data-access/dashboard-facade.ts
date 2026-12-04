@@ -148,6 +148,11 @@ export class DashboardFacade {
     this.navigate(queueParam(queue));
   }
 
+  /** Loads the dashboard widgets (work queue, goals, news). */
+  loadOverview(): void {
+    this.store.loadOverview();
+  }
+
   retryAccounts(): void {
     this.store.reloadAccounts();
   }
