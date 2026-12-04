@@ -1,0 +1,79 @@
+// Design tokens sampled from the provided designs (DASHBOARD_1.svg / ACCOUNT_GENERAL_1.svg).
+:root {
+  color-scheme: dark;
+
+  // Surfaces
+  --color-bg: #121622;
+  --color-bg-deep: #07090d;
+  --color-surface: #1e2233;
+  --color-surface-raised: #252a3d;
+  --color-surface-sunken: #0c0f17;
+  --color-surface-header: #293245;
+  --color-border: #313b54;
+  --color-border-subtle: #293245;
+
+  // Text
+  --color-text: #e5e7eb;
+  --color-text-secondary: #c5cad3;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #8a8b98;
+  --color-text-inverse: #f5f7fa;
+
+  // Brand & semantic
+  --color-primary: #3b82f6;
+  --color-primary-hover: #5b96f7;
+  --color-primary-deep: #1e40af;
+  --color-primary-soft: rgb(30 64 175 / 30%);
+  --color-success: #3bb979;
+  --color-success-soft: rgb(59 185 121 / 25%);
+  --color-warning: #fdd261;
+  --color-warning-soft: rgb(253 210 97 / 20%);
+  --color-danger: #b93b3b;
+  --color-danger-strong: #cc0101;
+  --color-danger-text: #f07171;
+  --color-violet: #6a3bf6;
+
+  // Gradients used by meters and bars
+  --gradient-primary: linear-gradient(90deg, #313853 0%, #3b82f6 100%);
+  --gradient-success: linear-gradient(90deg, rgb(59 185 121 / 0%) 0%, #3bb979 100%);
+  --gradient-warning: linear-gradient(90deg, rgb(253 210 97 / 0%) 0%, #fdd261 100%);
+
+  // Typography
+  --font-family: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-2xs: 0.6875rem; // 11
+  --font-size-xs: 0.75rem; // 12
+  --font-size-sm: 0.875rem; // 14
+  --font-size-md: 1rem; // 16
+  --font-size-lg: 1.125rem; // 18
+  --font-size-xl: 1.5rem; // 24
+  --font-size-2xl: 2rem; // 32
+  --font-size-display: 3.25rem; // 52
+
+  // Spacing (4px grid)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  // Radii
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  // Layout
+  --page-max-width: 1656px;
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+
+  // Motion & focus
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary);
+}

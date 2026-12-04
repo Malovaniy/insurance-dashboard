@@ -1,0 +1,37 @@
+:host {
+  --bar-fill: var(--gradient-primary);
+
+  display: block;
+  height: var(--bar-height);
+  overflow: hidden;
+  background: var(--color-surface-header);
+  border-radius: var(--radius-pill);
+}
+
+:host([data-tone='success']) {
+  --bar-fill: var(--gradient-success);
+}
+
+:host([data-tone='warning']) {
+  --bar-fill: var(--gradient-warning);
+}
+
+.fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: fit-content;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background: var(--bar-fill);
+  border-radius: inherit;
+  transition: width var(--duration-base) var(--easing);
+}
+
+.fill:empty {
+  min-width: 0;
+  padding: 0;
+}

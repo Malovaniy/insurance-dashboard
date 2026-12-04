@@ -1,0 +1,39 @@
+@use 'mixins' as *;
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: calc(var(--page-max-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section-title {
+  @include section-title;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-link {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "seed": "tsx mock-api/seed/generate.ts",
-    "typecheck:api": "tsc -p mock-api/tsconfig.json"
+    "typecheck:api": "tsc -p mock-api/tsconfig.json",
+    "icons": "tsx scripts/build-icons.ts"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -48,6 +49,7 @@
     "express": "^4.22.3",
     "jsdom": "^31.0.0",
     "json-server": "^0.17.4",
+    "lucide-static": "^1.87.0",
     "prettier": "^3.8.1",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
