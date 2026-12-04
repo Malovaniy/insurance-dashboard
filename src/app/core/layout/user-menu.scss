@@ -13,7 +13,7 @@
 
   &:hover,
   &[aria-expanded='true'] {
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
   }
 }
 
@@ -62,5 +62,5 @@
 
 .menu__check {
   width: 1ch;
-  color: var(--color-primary);
+  color: var(--color-link);
 }

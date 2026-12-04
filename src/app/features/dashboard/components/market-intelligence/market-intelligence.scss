@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 :host {
   display: block;
   min-height: 0;
@@ -13,6 +15,12 @@
   flex-direction: column;
   margin: 0;
   overflow-y: auto;
+  border-radius: var(--radius-sm);
+
+  // Focusable so keyboard users can scroll it.
+  &:focus-visible {
+    @include focus-ring;
+  }
 }
 
 .news__item {

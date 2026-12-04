@@ -20,7 +20,7 @@
   }
   @default {
     @let loading = facade.policiesStatus() !== 'success';
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Policies, scrollable">
       <table class="data-table policies" [attr.aria-busy]="loading">
         <caption class="sr-only">
           Policies of

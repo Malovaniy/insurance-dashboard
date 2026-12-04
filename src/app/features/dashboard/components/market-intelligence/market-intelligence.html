@@ -4,7 +4,7 @@
       <app-error-state message="News feed is unavailable." (retry)="facade.retryNews()" />
     }
     @case ('success') {
-      <ul class="news" role="list">
+      <ul class="news" role="list" tabindex="0" aria-label="Market news">
         @for (item of facade.news(); track item.id) {
           <li class="news__item">
             <span class="news__dot" [attr.data-severity]="item.severity" aria-hidden="true"></span>

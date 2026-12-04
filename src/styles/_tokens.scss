@@ -16,12 +16,18 @@
   --color-text: #e5e7eb;
   --color-text-secondary: #c5cad3;
   --color-text-muted: #94a3b8;
-  --color-text-subtle: #8a8b98;
+  --color-text-subtle: #9c9dab; // 4.9:1 on raised surfaces
   --color-text-inverse: #f5f7fa;
 
   // Brand & semantic
   --color-primary: #3b82f6;
   --color-primary-hover: #5b96f7;
+  // Filled surfaces that carry white text (buttons, active pills/tabs): 5.2:1 with white.
+  --color-primary-fill: #2563eb;
+  --color-primary-fill-hover: #1d4ed8;
+  // Text links on dark surfaces: ≥ 6:1 on every surface colour.
+  --color-link: #60a5fa;
+  --color-link-hover: #93c5fd;
   --color-primary-deep: #1e40af;
   --color-primary-soft: rgb(30 64 175 / 30%);
   --color-success: #3bb979;

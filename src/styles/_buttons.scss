@@ -48,10 +48,10 @@
 
   &--primary {
     color: var(--color-text-inverse);
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
 
     &:hover:not(:disabled) {
-      background: var(--color-primary-hover);
+      background: var(--color-primary-fill-hover);
     }
   }
 
@@ -65,7 +65,7 @@
   }
 
   &--outline {
-    color: var(--color-primary);
+    color: var(--color-link);
     background: transparent;
     border-color: var(--color-primary);
 

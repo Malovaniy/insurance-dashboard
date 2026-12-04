@@ -14,7 +14,9 @@
   </section>
 
   <section class="section" aria-labelledby="policy-cards-heading">
-    <h2 class="section-title" id="policy-cards-heading">Policies</h2>
+    <h2 class="section-title" id="policy-cards-heading">
+      Policies<span class="sr-only"> overview</span>
+    </h2>
     <app-policy-cards />
   </section>
 
@@ -53,7 +55,7 @@
   </section>
 
   <section class="section" id="policies" aria-labelledby="policies-heading">
-    <h2 class="section-title" id="policies-heading">Policies</h2>
+    <h2 class="section-title" id="policies-heading">Policies<span class="sr-only"> table</span></h2>
     @defer (on viewport; prefetch on idle) {
       <app-card flush><app-policies-table /></app-card>
     } @placeholder {

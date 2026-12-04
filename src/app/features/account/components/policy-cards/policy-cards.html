@@ -4,7 +4,7 @@
   }
   @case ('success') {
     @if (cards().length || facade.canEdit()) {
-      <ul class="track" aria-label="Policies of this account">
+      <ul class="track" tabindex="0" aria-label="Policies of this account">
         @for (card of cards(); track card.policy.id) {
           <li
             class="policy"

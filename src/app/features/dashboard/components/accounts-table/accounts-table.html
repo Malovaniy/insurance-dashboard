@@ -1,4 +1,10 @@
-<div class="table-scroll" [class.busy]="busy()">
+<div
+  class="table-scroll"
+  tabindex="0"
+  role="region"
+  aria-label="Accounts, scrollable"
+  [class.busy]="busy()"
+>
   <table class="data-table" [attr.aria-busy]="loading() || busy()">
     <caption class="sr-only">
       My accounts. Column headers are buttons that change the sort order.

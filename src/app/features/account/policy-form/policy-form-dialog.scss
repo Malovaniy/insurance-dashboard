@@ -129,6 +129,10 @@ select {
   }
 }
 
+select {
+  @include select-chevron;
+}
+
 .check {
   display: inline-flex;
   gap: var(--space-2);
