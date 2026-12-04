@@ -32,12 +32,15 @@
           <app-icon class="spinner" name="loader-circle" [size]="16" />
         }
       </div>
-      <p class="hint" id="policy-policyNo-hint" aria-live="polite">
-        {{ checkingNumber() ? 'Checking availability…' : 'For example ' + policyNumberExample }}
-      </p>
-      @if (err.policyNo; as message) {
-        <p class="error" [id]="errorId('policyNo')">{{ message }}</p>
-      }
+      <div class="message" aria-live="polite">
+        @if (err.policyNo; as message) {
+          <p class="error" [id]="errorId('policyNo')">{{ message }}</p>
+        } @else {
+          <p class="hint" id="policy-policyNo-hint">
+            {{ checkingNumber() ? 'Checking availability…' : 'For example ' + policyNumberExample }}
+          </p>
+        }
+      </div>
     </div>
 
     <div class="field">
@@ -53,9 +56,11 @@
           <option [value]="lob">{{ lob }}</option>
         }
       </select>
-      @if (err.lob; as message) {
-        <p class="error" [id]="errorId('lob')">{{ message }}</p>
-      }
+      <div class="message">
+        @if (err.lob; as message) {
+          <p class="error" [id]="errorId('lob')">{{ message }}</p>
+        }
+      </div>
     </div>
 
     <div class="field">
@@ -65,7 +70,9 @@
           <option [value]="status">{{ status }}</option>
         }
       </select>
-      <p class="hint" id="policy-status-hint">Pending quotes may leave dates empty.</p>
+      <div class="message">
+        <p class="hint" id="policy-status-hint">Pending quotes may leave dates empty.</p>
+      </div>
     </div>
 
     <div class="field field--check">
@@ -73,7 +80,9 @@
         <input type="checkbox" formControlName="excess" />
         Excess layer
       </label>
-      <p class="hint">Excess layers are left out of the exposure split.</p>
+      <div class="message">
+        <p class="hint">Excess layers are left out of the exposure split.</p>
+      </div>
     </div>
 
     <div class="field">
@@ -85,9 +94,11 @@
         [attr.aria-invalid]="!!err.effective"
         [attr.aria-describedby]="describedBy('effective')"
       />
-      @if (err.effective; as message) {
-        <p class="error" [id]="errorId('effective')">{{ message }}</p>
-      }
+      <div class="message">
+        @if (err.effective; as message) {
+          <p class="error" [id]="errorId('effective')">{{ message }}</p>
+        }
+      </div>
     </div>
 
     <div class="field">
@@ -99,9 +110,11 @@
         [attr.aria-invalid]="!!err.expiration"
         [attr.aria-describedby]="describedBy('expiration')"
       />
-      @if (err.expiration; as message) {
-        <p class="error" [id]="errorId('expiration')">{{ message }}</p>
-      }
+      <div class="message">
+        @if (err.expiration; as message) {
+          <p class="error" [id]="errorId('expiration')">{{ message }}</p>
+        }
+      </div>
     </div>
   </div>
 
@@ -121,9 +134,11 @@
           [attr.aria-invalid]="!!err[name]"
           [attr.aria-describedby]="describedBy(name)"
         />
-        @if (err[name]; as message) {
-          <p class="error" [id]="errorId(name)">{{ message }}</p>
-        }
+        <div class="message">
+          @if (err[name]; as message) {
+            <p class="error" [id]="errorId(name)">{{ message }}</p>
+          }
+        </div>
       </div>
     }
 
@@ -139,10 +154,13 @@
         [attr.aria-invalid]="!!err.lossRatio"
         [attr.aria-describedby]="describedBy('lossRatio', 'policy-lossRatio-hint')"
       />
-      <p class="hint" id="policy-lossRatio-hint">Leave empty when there is no loss history.</p>
-      @if (err.lossRatio; as message) {
-        <p class="error" [id]="errorId('lossRatio')">{{ message }}</p>
-      }
+      <div class="message">
+        @if (err.lossRatio; as message) {
+          <p class="error" [id]="errorId('lossRatio')">{{ message }}</p>
+        } @else {
+          <p class="hint" id="policy-lossRatio-hint">Leave empty when there is no loss history.</p>
+        }
+      </div>
     </div>
   </fieldset>
 

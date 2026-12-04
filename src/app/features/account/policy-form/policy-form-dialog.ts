@@ -177,9 +177,9 @@ export class PolicyFormDialog {
     this.dialogRef.close();
   }
 
+  /** The error replaces the hint in the same reserved line, so only one is described. */
   protected describedBy(name: FieldName, hint?: string): string | null {
-    const ids = [hint, this.errors()[name] ? this.errorId(name) : null].filter(Boolean);
-    return ids.length ? ids.join(' ') : null;
+    return this.errors()[name] ? this.errorId(name) : (hint ?? null);
   }
 
   protected errorId(name: FieldName): string {

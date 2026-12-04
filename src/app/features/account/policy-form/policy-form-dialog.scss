@@ -166,6 +166,12 @@ select {
   }
 }
 
+.message {
+  // One line is always reserved under each field, so hints turning into
+  // errors never change the dialog's height or shift the fields below.
+  min-height: 1.125rem;
+}
+
 .hint,
 .error,
 .summary {
