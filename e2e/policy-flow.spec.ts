@@ -36,6 +36,20 @@ async function fillRequiredPolicyFields(page: Page, policyNo: string): Promise<v
 }
 
 test.describe('policy management', () => {
+  test('a policy row stays active after a click or Enter', async ({ page }) => {
+    await page.goto(ACCOUNT_URL);
+    const table = await openPoliciesTable(page);
+    const [first, second] = [table.locator('tbody tr').nth(0), table.locator('tbody tr').nth(1)];
+
+    await first.locator('td').first().click();
+    await expect(first).toHaveAttribute('aria-current', 'true');
+
+    await second.focus();
+    await page.keyboard.press('Enter');
+    await expect(second).toHaveAttribute('aria-current', 'true');
+    await expect(first).not.toHaveAttribute('aria-current', 'true');
+  });
+
   test('an underwriter finds an account and adds a policy', async ({ page }) => {
     await page.goto('/dashboard');
     const nav = page.getByRole('navigation', { name: 'Main' });

@@ -66,7 +66,17 @@
               }
               @for (row of group.rows; track row.policy.id) {
                 @let policy = row.policy;
-                <tr [class.saving]="row.saving">
+                <!-- Rows have no link, so a click (or Enter/Space) marks the row as the active one. -->
+                <tr
+                  class="selectable"
+                  tabindex="0"
+                  [class.saving]="row.saving"
+                  [class.is-active]="activeId() === policy.id"
+                  [attr.aria-current]="activeId() === policy.id ? 'true' : null"
+                  (click)="toggleActive(policy.id)"
+                  (keydown.enter)="onRowKey($event, policy.id)"
+                  (keydown.space)="onRowKey($event, policy.id)"
+                >
                   <th scope="row">
                     <!-- Grid on an inner box: a grid <th> stops being a table cell and loses the row height. -->
                     <div class="line" [attr.data-lob]="row.appearance.color">

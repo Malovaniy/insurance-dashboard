@@ -66,14 +66,30 @@
     // Hover, or keyboard focus on a control in the row (not mouse focus,
     // which would leave the row lit after a click).
     &:hover > :is(td, th),
-    &:has(:focus-visible) > :is(td, th) {
+    &:has(:focus-visible) > :is(td, th),
+    &:focus-visible > :is(td, th) {
       background-color: rgb(59 130 246 / 8%);
     }
 
-    // Active row: its actions menu is open. Focus is inside the overlay then,
-    // so the state comes from the trigger's aria-expanded.
+    // Active row: pressed, picked (.is-active), or its actions menu is open.
+    // Focus is inside the menu overlay then, so that state comes from the
+    // trigger's aria-expanded.
+    &:active > :is(td, th),
+    &.is-active > :is(td, th),
     &:has([aria-expanded='true']) > :is(td, th) {
       background-color: rgb(59 130 246 / 16%);
+    }
+
+    &.selectable {
+      cursor: pointer;
+    }
+
+    // Keyboard focus on a selectable row: an inset outline (box-shadow is not
+    // painted on table rows).
+    &.selectable:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+      box-shadow: none;
     }
   }
 

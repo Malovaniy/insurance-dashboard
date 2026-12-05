@@ -183,7 +183,7 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
   - The dialog traps focus and restores it to the trigger.
   - Scrollable regions are focusable.
   - Sticky table headers.
-  - Row hover and focus-within highlighting.
+  - Row highlighting: hover and keyboard focus tint the row. The active row gets a stronger tint while it is pressed or its actions menu is open. Policy rows have no link, so a click, Enter or Space marks one as active (`aria-current`), and it stays highlighted.
 - **Semantics:**
   - Real tables with row headers, `aria-sort`, live result counts.
   - `role="meter"` for goal gauges.
@@ -211,8 +211,9 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
   1. Dashboard → account, rejected duplicate number, adding a policy, row and total update.
   2. `FAIL-` save: rollback and the form restored.
   3. Viewer redirected from the form route.
-  4. axe audit of both pages.
-- **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 5 tests pass there too.
+  4. A policy row stays active after a click or Enter.
+  5. axe audit of both pages.
+- **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 6 tests pass there too.
 - **CI:** `.github/workflows/ci.yml` runs on every PR and every push to `main` in two parallel jobs:
   - lint, type-check of the API, unit tests and build;
   - Playwright e2e, which uploads the HTML report on failure.

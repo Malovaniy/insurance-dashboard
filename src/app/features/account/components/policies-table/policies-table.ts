@@ -97,6 +97,20 @@ export class PoliciesTable {
 
   protected readonly lossRatioTone = lossRatioTone;
 
+  /** The row the user picked last; it stays highlighted until another row is picked. */
+  protected readonly activeId = signal<number | null>(null);
+
+  protected toggleActive(id: number): void {
+    this.activeId.update((current) => (current === id ? null : id));
+  }
+
+  /** Enter/Space on the row itself; keys on the row's own buttons keep their meaning. */
+  protected onRowKey(event: Event, id: number): void {
+    if (event.target !== event.currentTarget) return;
+    event.preventDefault();
+    this.toggleActive(id);
+  }
+
   private toRow(policy: Policy) {
     const change = rateChange(policy);
     return {
