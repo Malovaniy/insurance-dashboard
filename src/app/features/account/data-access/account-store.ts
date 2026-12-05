@@ -191,6 +191,28 @@ export const AccountStore = signalStore(
           ),
         ),
 
+        /** Optimistic delete: the row goes at once and returns to its place if the server refuses. */
+        deletePolicy: rxMethod<number>(
+          pipe(
+            concatMap((id) => {
+              const index = store.policies().findIndex((policy) => policy.id === id);
+              const removed = store.policies()[index];
+              if (!removed) return EMPTY;
+              replacePolicy(id, null);
+
+              return policiesApi.remove(id).pipe(
+                tapResponse({
+                  next: () => toasts.success(`Policy ${removed.policyNo} deleted.`),
+                  error: () =>
+                    patchState(store, ({ policies }) => ({
+                      policies: [...policies.slice(0, index), removed, ...policies.slice(index)],
+                    })),
+                }),
+              );
+            }),
+          ),
+        ),
+
         applyRecommendation: rxMethod<number>(
           pipe(
             filter((id) => !store.pendingRecommendationIds().includes(id)),

@@ -1,6 +1,6 @@
 import { booleanAttribute, computed, Directive, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'success' | 'outline' | 'ghost' | 'icon';
+export type ButtonVariant = 'primary' | 'success' | 'danger' | 'outline' | 'ghost' | 'icon';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /**

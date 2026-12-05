@@ -54,6 +54,10 @@ export class AccountFacade {
     this.store.savePolicy(command);
   }
 
+  deletePolicy(id: number): void {
+    this.store.deletePolicy(id);
+  }
+
   applyRecommendation(id: number): void {
     this.store.applyRecommendation(id);
   }

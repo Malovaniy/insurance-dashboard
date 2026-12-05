@@ -141,6 +141,14 @@
                           >
                             <app-icon name="pencil" [size]="16" /> Edit policy
                           </a>
+                          <button
+                            type="button"
+                            class="menu-item menu-item--danger"
+                            cdkMenuItem
+                            (cdkMenuItemTriggered)="confirmDelete(policy)"
+                          >
+                            <app-icon name="trash-2" [size]="16" /> Delete policy
+                          </button>
                         </div>
                       </ng-template>
                     }

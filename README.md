@@ -25,7 +25,7 @@ An underwriting workspace built with Angular 22: a **Dashboard** with the underw
 | UI        | Hand-written SCSS with design tokens; **@angular/cdk** for Dialog, Menu and Overlay; own SVG charts; Lucide icons as a generated sprite; Manrope font |
 | Forms     | Reactive Forms (typed), sync, cross-field and async validators                                                                                        |
 | Mock API  | **json-server 0.17** inside an Express app (in-memory DB): local server and a Vercel serverless function                                              |
-| Testing   | Vitest via `ng test` (63 unit/integration tests), **Playwright** e2e with axe-core accessibility checks                                               |
+| Testing   | Vitest via `ng test` (77 unit/integration tests), **Playwright** e2e with axe-core accessibility checks                                               |
 | Tooling   | TypeScript 6 strict + `strictTemplates`, ESLint (angular-eslint, template a11y rules), Prettier, GitHub Actions, Vercel                               |
 
 ## Running locally
@@ -137,19 +137,20 @@ The brief allows plain Signals or NgRx/ComponentStore. I used **`@ngrx/signals` 
 
 ## Data fetching, caching and errors
 
-| Concern            | Implementation                                                                                                                                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Last request wins  | Every read goes through `rxMethod(switchMap(...))`: a newer query cancels the previous request (dashboard table, work-queue tabs, account sections).                                                            |
-| Caching / dedupe   | `shareReplay({ bufferSize: 1, refCount: false })` for reference data (news, portfolio goals) and a per-id account cache. The resolver and the title resolver share one request. Failed requests are not cached. |
-| Ordered writes     | Optimistic writes use `concatMap`: saves, recommendation toggles and replies reach the server in order.                                                                                                         |
-| Optimistic updates | Each write applies a change immediately: a temp row with a negative id is marked "Saving…" and its edit actions are hidden. The server copy then replaces it, or **exactly that change** is rolled back.        |
-| Submit             | The policy form uses `exhaustMap`: a submit made while the uniqueness check is still running waits for it instead of firing twice.                                                                              |
-| Async validation   | `policyNumberUnique` debounces with an RxJS `timer(400)`. Angular cancels stale validations, so only the last value reaches the API. Lookup failures don't block the form; the server still decides on save.    |
-| Auth               | `authHeaderInterceptor` adds `Authorization: Bearer mock-<role>-token`.                                                                                                                                         |
-| Errors             | `httpErrorInterceptor` maps status codes to friendly toasts (offline, 401, 403, 404, 409, 4xx, 5xx). Requests whose UI renders its own error opt out with the `SKIP_ERROR_TOAST` context token.                 |
-| UI states          | Every section has loading (skeletons), empty and error (with **Try again**) states, driven by a `LoadStatus` union per slice.                                                                                   |
-| Subscriptions      | Components hold no manual subscriptions except the policy form's submit stream and the dialog route, both using `takeUntilDestroyed`. Store effects end with the store's injector.                              |
-| No timers          | `setTimeout`/`setInterval` are banned by ESLint. Toast dismissal, debouncing, mock latency and the validator delay all use RxJS.                                                                                |
+| Concern            | Implementation                                                                                                                                                                                                                          |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Last request wins  | Every read goes through `rxMethod(switchMap(...))`: a newer query cancels the previous request (dashboard table, work-queue tabs, account sections).                                                                                    |
+| Caching / dedupe   | `shareReplay({ bufferSize: 1, refCount: false })` for reference data (news, portfolio goals) and a per-id account cache. The resolver and the title resolver share one request. Failed requests are not cached.                         |
+| Ordered writes     | Optimistic writes use `concatMap`: saves, deletes, recommendation toggles and replies reach the server in order.                                                                                                                        |
+| Optimistic updates | Each write applies a change immediately: a temp row with a negative id is marked "Saving…" and its edit actions are hidden. The server copy then replaces it, or **exactly that change** is rolled back.                                |
+| Submit             | The policy form uses `exhaustMap`: a submit made while the uniqueness check is still running waits for it instead of firing twice.                                                                                                      |
+| Async validation   | `policyNumberUnique` debounces with an RxJS `timer(400)`. Angular cancels stale validations, so only the last value reaches the API. Lookup failures don't block the form; the server still decides on save.                            |
+| Retries            | `retryInterceptor` retries failed **GET**s twice with exponential backoff (300 ms, 600 ms) on network errors, 429 and 502+. Writes are never retried. It sits after the error interceptor, so one toast appears after the last attempt. |
+| Auth               | `authHeaderInterceptor` adds `Authorization: Bearer mock-<role>-token`.                                                                                                                                                                 |
+| Errors             | `httpErrorInterceptor` maps status codes to friendly toasts (offline, 401, 403, 404, 409, 4xx, 5xx). Requests whose UI renders its own error opt out with the `SKIP_ERROR_TOAST` context token.                                         |
+| UI states          | Every section has loading (skeletons), empty and error (with **Try again**) states, driven by a `LoadStatus` union per slice.                                                                                                           |
+| Subscriptions      | Components hold no manual subscriptions except the policy form's submit stream and the dialog route, both using `takeUntilDestroyed`. Store effects end with the store's injector.                                                      |
+| No timers          | `setTimeout`/`setInterval` are banned by ESLint. Toast dismissal, debouncing, mock latency and the validator delay all use RxJS.                                                                                                        |
 
 ## Forms
 
@@ -167,6 +168,8 @@ The policy form is a CDK Dialog opened by a **route**, so it has a URL: it can b
   - A summary near the submit button counts the fields that need attention.
   - After a failed submit, focus moves to the first invalid field.
   - A spinner and "Checking availability…" show while the check runs.
+- **Unsaved edits:** Escape, the backdrop, ✕ and Cancel close an untouched form at once. With edits (or a restored draft) the footer asks "Discard your unsaved changes?" with **Keep editing** focused; a second Escape discards.
+- **Delete:** row menu → **Delete policy** → a CDK `alertdialog` with Cancel focused. The row disappears at once and returns to its place if the server refuses.
 - **Optimistic flow:** the dialog closes immediately and the table and cards show the new row. If the server rejects the save, the row is rolled back and the dialog reopens with the user's entries and an explanation.
 - The broker reply form in Communication is a smaller reactive form with the same patterns.
 
@@ -196,24 +199,26 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
 
 ## Testing
 
-- **Unit and integration:** 63 tests in 17 files (`npm test`).
-  - Stores: optimistic add, edit and rollback; recommendation rollback; last-request-wins.
+- **Unit and integration:** 77 tests in 20 files (`npm test`).
+  - Stores: optimistic add, edit, delete and rollback; recommendation rollback; last-request-wins.
   - Facade: URL ↔ query sync.
   - Query parsing and serialising.
-  - Interceptors: auth header, error toasts and opt-out.
+  - Interceptors: auth header, error toasts and opt-out, GET retry with backoff.
   - Role guard, including the parent fallback.
   - Account resolver: success, 404 and malformed id.
   - Policy validators: format, debounced uniqueness, own number on edit, dates.
-  - Policy dialog: inline errors, submit during async check, restored draft.
+  - Policy dialog: inline errors, submit during async check, restored draft, confirm before discarding edits.
   - List filters, aggregates, pipes, toast store.
-  - Accounts table and tab group components.
+  - Components with Angular Testing Library: accounts table, policies table (filter, totals, active row, confirmed delete, viewer), work queue, tab group.
 - **E2E (Playwright):** `e2e/policy-flow.spec.ts`
   1. Dashboard → account, rejected duplicate number, adding a policy, row and total update.
   2. `FAIL-` save: rollback and the form restored.
-  3. Viewer redirected from the form route.
-  4. A policy row stays active after a click or Enter.
-  5. axe audit of both pages.
-- **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 6 tests pass there too.
+  3. Closing the restored form asks before discarding.
+  4. A refused delete puts the policy back (the DELETE is failed in the browser, so the suite never deletes real data).
+  5. Viewer redirected from the form route.
+  6. A policy row stays active after a click or Enter.
+  7. axe audit of both pages.
+- **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 7 tests pass there too.
 - **CI:** `.github/workflows/ci.yml` runs on every PR and every push to `main` in two parallel jobs:
   - lint, type-check of the API, unit tests and build;
   - Playwright e2e, which uploads the HTML report on failure.
@@ -240,9 +245,9 @@ The mock database lives in each function instance's memory. Changes made in the 
 
 - both screens;
 - lazy routes, URL state, resolver and guard;
-- interceptors, `switchMap`/`shareReplay`, loading/empty/error states;
+- interceptors (auth, error toasts, GET retry with backoff), `switchMap`/`shareReplay`, loading/empty/error states;
 - SignalStore + facade with derived state;
-- reactive form with sync, cross-field and async validation, plus optimistic update and rollback;
+- reactive form with sync, cross-field and async validation, optimistic add/edit/delete with rollback, and a discard-changes guard;
 - responsive desktop/tablet layout and accessibility;
 - SVG charts;
 - unit, e2e and accessibility tests;
@@ -252,15 +257,13 @@ The mock database lives in each function instance's memory. Changes made in the 
 
 - Navigation targets outside the two screens (Brokers, Submissions, Organizations, Goals & Rules, Admin, Documents) are "Coming soon" pages. In Account Details only the **Winnability** panel is built; the other insight panels show a placeholder.
 - Authentication is a mock role kept in `localStorage`; there is no login.
-- Policies can be added and edited but not deleted. The API supports it, but the design has no delete action.
 - Phones (< 768 px) are usable but not specifically designed.
-- Closing a dirty form does not ask for confirmation.
 
 **Next steps**
 
 - Migrate the policy form to **Signal Forms** once stable, which removes the `form.events` → signal bridge.
 - Use `httpResource` for simple read-only widgets.
-- Visual regression tests (Playwright screenshots against the design) and component tests with Angular Testing Library.
+- Visual regression tests (Playwright screenshots against the design).
 - Optimistic concurrency (ETag / `409`) for policy edits.
 - i18n and locale-aware formatting.
 - A real backend or MSW for persistent demo data.

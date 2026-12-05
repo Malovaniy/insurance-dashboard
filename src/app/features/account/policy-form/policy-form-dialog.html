@@ -165,14 +165,22 @@
   </fieldset>
 
   <footer class="footer">
-    @if (submitted() && errorCount()) {
-      <p class="summary" role="status">
-        {{ errorCount() === 1 ? '1 field needs' : errorCount() + ' fields need' }} attention.
-      </p>
+    @if (confirmingDiscard()) {
+      <p class="summary summary--discard" role="alert">Discard your unsaved changes?</p>
+      <button type="button" appButton="ghost" class="keep-editing" (click)="keepEditing()">
+        Keep editing
+      </button>
+      <button type="button" appButton="danger" (click)="cancel()">Discard</button>
+    } @else {
+      @if (submitted() && errorCount()) {
+        <p class="summary" role="status">
+          {{ errorCount() === 1 ? '1 field needs' : errorCount() + ' fields need' }} attention.
+        </p>
+      }
+      <button type="button" appButton="ghost" (click)="cancel()">Cancel</button>
+      <button type="submit" appButton [loading]="submitted() && checkingNumber()">
+        {{ editing ? 'Save changes' : 'Add policy' }}
+      </button>
     }
-    <button type="button" appButton="ghost" (click)="cancel()">Cancel</button>
-    <button type="submit" appButton [loading]="submitted() && checkingNumber()">
-      {{ editing ? 'Save changes' : 'Add policy' }}
-    </button>
   </footer>
 </form>

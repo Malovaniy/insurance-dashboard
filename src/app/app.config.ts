@@ -11,13 +11,16 @@ import {
 import { routes } from './app.routes';
 import { authHeaderInterceptor } from './core/api/auth-header-interceptor';
 import { httpErrorInterceptor } from './core/api/http-error-interceptor';
+import { retryInterceptor } from './core/api/retry-interceptor';
 import { provideAppDateFormat } from './core/config/date-format';
 import { PageTitleStrategy } from './core/layout/page-title-strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptors([authHeaderInterceptor, httpErrorInterceptor])),
+    provideHttpClient(
+      withInterceptors([authHeaderInterceptor, httpErrorInterceptor, retryInterceptor]),
+    ),
     provideRouter(
       routes,
       withComponentInputBinding(),

@@ -31,6 +31,10 @@ export class PoliciesApi {
     });
   }
 
+  remove(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/policies/${id}`);
+  }
+
   /** Backs the async validator: is the policy number still free (ignoring `excludeId`)? */
   isPolicyNumberUnique(policyNo: string, excludeId?: number): Observable<boolean> {
     const params: Record<string, string | number> = { policyNo };

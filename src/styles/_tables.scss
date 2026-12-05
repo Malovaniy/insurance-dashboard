@@ -230,6 +230,10 @@
     &[aria-checked='true'] {
       color: var(--color-link);
     }
+
+    &--danger {
+      color: var(--color-danger-text);
+    }
   }
 
   .menu-divider {

@@ -109,9 +109,36 @@ test.describe('policy management', () => {
     await expect(table.getByText('FAIL-2026-0001')).toHaveCount(0);
     expect(await policyCount(page)).toBe(before);
 
+    // The restored entries are unsaved, so closing asks first; a second Escape discards.
+    await page.keyboard.press('Escape');
+    await expect(dialog.getByRole('alert').last()).toHaveText('Discard your unsaved changes?');
+    await expect(dialog.getByRole('button', { name: 'Keep editing' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(ACCOUNT_URL);
+  });
+
+  test('a refused delete puts the policy back', async ({ page }) => {
+    // Fail the DELETE in the browser, so the suite never removes real (or production) data.
+    await page.route('**/api/policies/*', (route) =>
+      route.request().method() === 'DELETE'
+        ? route.fulfill({ status: 500, json: { message: 'Simulated server failure.' } })
+        : route.fallback(),
+    );
+    await page.goto(ACCOUNT_URL);
+    const table = await openPoliciesTable(page);
+    const before = await policyCount(page);
+    const row = table.getByRole('rowheader', { name: /MC-2026-0212/ });
+
+    await table.getByRole('button', { name: 'Actions for Marine Cargo MC-2026-0212' }).click();
+    await page.getByRole('menuitem', { name: 'Delete policy' }).click();
+    const confirm = page.getByRole('alertdialog', { name: 'Delete policy?' });
+    await expect(confirm.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await confirm.getByRole('button', { name: 'Delete policy' }).click();
+
+    await expect(page.getByText('Something went wrong on our side')).toBeVisible();
+    await expect(row).toBeVisible();
+    expect(await policyCount(page)).toBe(before);
   });
 
   test('a viewer cannot open the policy form', async ({ page }) => {
