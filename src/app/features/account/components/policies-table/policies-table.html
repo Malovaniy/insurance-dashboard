@@ -8,6 +8,19 @@
   [(group)]="grouping"
 >
   @if (facade.canEdit()) {
+    <!-- Editing works on the picked row; the button shows only while one is picked. -->
+    @if (activePolicy(); as selected) {
+      <a
+        appButton="outline"
+        size="sm"
+        class="edit"
+        [routerLink]="['policies', selected.id, 'edit']"
+        scroll="manual"
+        [attr.aria-label]="'Edit policy ' + selected.lob + ' ' + selected.policyNo"
+      >
+        <app-icon name="pencil" [size]="16" /> Edit policy
+      </a>
+    }
     <a appButton size="sm" class="add" routerLink="policies/new" scroll="manual">
       <app-icon name="plus" [size]="16" /> Add policy
     </a>

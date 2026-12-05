@@ -25,7 +25,7 @@ An underwriting workspace built with Angular 22: a **Dashboard** with the underw
 | UI        | Hand-written SCSS with design tokens; **@angular/cdk** for Dialog, Menu and Overlay; own SVG charts; Lucide icons as a generated sprite; Manrope font |
 | Forms     | Reactive Forms (typed), sync, cross-field and async validators                                                                                        |
 | Mock API  | **json-server 0.17** inside an Express app (in-memory DB): local server and a Vercel serverless function                                              |
-| Testing   | Vitest via `ng test` (77 unit/integration tests), **Playwright** e2e with axe-core accessibility checks                                               |
+| Testing   | Vitest via `ng test` (78 unit/integration tests), **Playwright** e2e with axe-core accessibility checks                                               |
 | Tooling   | TypeScript 6 strict + `strictTemplates`, ESLint (angular-eslint, template a11y rules), Prettier, GitHub Actions, Vercel                               |
 
 ## Running locally
@@ -186,7 +186,7 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
   - The dialog traps focus and restores it to the trigger.
   - Scrollable regions are focusable.
   - Sticky table headers.
-  - Row highlighting: hover and keyboard focus tint the row. The active row gets a stronger tint while it is pressed or its actions menu is open. Policy rows have no link, so a click, Enter or Space marks one as active (`aria-current`), and it stays highlighted.
+  - Row highlighting: hover and keyboard focus tint the row. The active row gets a stronger tint while it is pressed or its actions menu is open. Policy rows have no link, so a click, Enter or Space marks one as active (`aria-current`), and it stays highlighted. While a policy is picked, an **Edit policy** button appears next to **Add policy** (underwriters only); a second click on the row clears the pick.
 - **Semantics:**
   - Real tables with row headers, `aria-sort`, live result counts.
   - `role="meter"` for goal gauges.
@@ -199,7 +199,7 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
 
 ## Testing
 
-- **Unit and integration:** 77 tests in 20 files (`npm test`).
+- **Unit and integration:** 78 tests in 20 files (`npm test`).
   - Stores: optimistic add, edit, delete and rollback; recommendation rollback; last-request-wins.
   - Facade: URL ↔ query sync.
   - Query parsing and serialising.
@@ -209,14 +209,14 @@ Why Reactive Forms rather than Signal Forms: the brief asks for Reactive Forms, 
   - Policy validators: format, debounced uniqueness, own number on edit, dates.
   - Policy dialog: inline errors, submit during async check, restored draft, confirm before discarding edits.
   - List filters, aggregates, pipes, toast store.
-  - Components with Angular Testing Library: accounts table, policies table (filter, totals, active row, confirmed delete, viewer), work queue, tab group.
+  - Components with Angular Testing Library: accounts table, policies table (filter, totals, active row and its Edit button, confirmed delete, viewer), work queue, tab group.
 - **E2E (Playwright):** `e2e/policy-flow.spec.ts`
   1. Dashboard → account, rejected duplicate number, adding a policy, row and total update.
   2. `FAIL-` save: rollback and the form restored.
   3. Closing the restored form asks before discarding.
   4. A refused delete puts the policy back (the DELETE is failed in the browser, so the suite never deletes real data).
   5. Viewer redirected from the form route.
-  6. A policy row stays active after a click or Enter.
+  6. A picked policy row stays active and opens in the form from the toolbar's Edit policy.
   7. axe audit of both pages.
 - **Against the deployment:** `E2E_BASE_URL=https://insurance-dashboard-gamma.vercel.app npm run e2e` runs the same suite against production. All 7 tests pass there too.
 - **CI:** `.github/workflows/ci.yml` runs on every PR and every push to `main` in two parallel jobs:
