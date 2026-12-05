@@ -67,6 +67,16 @@
     }
   }
 
+  // Destructive actions; #b93b3b keeps white text above 4.5:1.
+  &--danger {
+    color: var(--color-text-inverse);
+    background: var(--color-danger);
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+  }
+
   &--outline {
     color: var(--color-link);
     background: transparent;

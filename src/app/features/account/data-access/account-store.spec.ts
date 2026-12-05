@@ -83,6 +83,27 @@ describe('AccountStore', () => {
     expect(onSuccess).not.toHaveBeenCalled();
   });
 
+  it('deletes a policy optimistically and puts it back in place when the server refuses', () => {
+    const second: Policy = { ...existing, id: 5011, policyNo: 'GL-2026-1092' };
+    store.savePolicy({ draft: second });
+    backend.expectOne({ method: 'POST', url: '/api/policies' }).flush(second);
+
+    store.deletePolicy(existing.id);
+    expect(store.policies().map((p) => p.id)).toEqual([5011]);
+    backend
+      .expectOne({ method: 'DELETE', url: '/api/policies/5010' })
+      .flush(null, { status: 500, statusText: 'Server Error' });
+    // Back at its original position, not appended.
+    expect(store.policies().map((p) => p.id)).toEqual([5010, 5011]);
+
+    store.deletePolicy(existing.id);
+    backend.expectOne({ method: 'DELETE', url: '/api/policies/5010' }).flush(null);
+    expect(store.policies().map((p) => p.id)).toEqual([5011]);
+    expect(TestBed.inject(ToastStore).toasts().at(-1)?.message).toBe(
+      'Policy MC-2026-0212 deleted.',
+    );
+  });
+
   it('restores the previous version when an edit fails', () => {
     store.savePolicy({ policyId: existing.id, draft: { ...existing, lob: 'Umbrella' } });
     expect(store.policies()[0]?.lob).toBe('Umbrella');

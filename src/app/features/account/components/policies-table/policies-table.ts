@@ -1,7 +1,17 @@
+import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import {
   POLICY_STATUSES,
   type Policy,
@@ -9,6 +19,7 @@ import {
 } from '../../../../core/models/policy.model';
 import { Badge } from '../../../../shared/ui/badge/badge';
 import { Button } from '../../../../shared/ui/button/button';
+import { confirmAction } from '../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { Icon } from '../../../../shared/ui/icon/icon';
@@ -70,6 +81,8 @@ export const POLICY_COLUMN_COUNT = 12;
 })
 export class PoliciesTable {
   protected readonly facade = inject(AccountFacade);
+  private readonly dialog = inject(Dialog);
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly filterOptions = FILTER_OPTIONS;
   protected readonly groupOptions = GROUP_OPTIONS;
   protected readonly skeletonRows = SKELETON_ROWS;
@@ -102,6 +115,16 @@ export class PoliciesTable {
 
   protected toggleActive(id: number): void {
     this.activeId.update((current) => (current === id ? null : id));
+  }
+
+  protected confirmDelete(policy: Policy): void {
+    confirmAction(this.dialog, {
+      title: 'Delete policy?',
+      message: `${policy.lob} ${policy.policyNo} will be removed from this account.`,
+      confirmLabel: 'Delete policy',
+    })
+      .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.facade.deletePolicy(policy.id));
   }
 
   /** Enter/Space on the row itself; keys on the row's own buttons keep their meaning. */
