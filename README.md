@@ -4,6 +4,7 @@ An underwriting workspace built with Angular 22: a **Dashboard** with the underw
 
 - **Live demo:** https://insurance-dashboard-gamma.vercel.app
 - **Repository:** https://github.com/Malovaniy/insurance-dashboard
+- **Video walkthrough (3:21, no sound):** [demo.mp4 on MEGA](https://mega.nz/file/XF412LbL#o--CLQYOJacqD3a5_gF9wDnLAJVjHY_DRYoyLPjgHbA). It shows URL state, adding, editing and deleting a policy, the async validator, the rollback, the discard prompt, the viewer role and keyboard navigation.
 - **Designs:** [`docs/design/dashboard.png`](docs/design/dashboard.png), [`docs/design/account.png`](docs/design/account.png)
 
 **Try this in the demo**
