@@ -1,6 +1,6 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { type Policy } from '../../../core/models/policy.model';
 import { AccountFacade } from '../data-access/account-facade';
 import { type PolicyDialogData, PolicyFormDialog } from './policy-form-dialog';
@@ -25,11 +25,13 @@ const policy: Policy = {
 
 function setup(data: PolicyDialogData, unique = true) {
   const close = vi.fn();
+  const backdropClick = new Subject<MouseEvent>();
+  const keydownEvents = new Subject<KeyboardEvent>();
   const isPolicyNumberUnique = vi.fn(() => of(unique));
   TestBed.configureTestingModule({
     providers: [
       { provide: DIALOG_DATA, useValue: data },
-      { provide: DialogRef, useValue: { close } },
+      { provide: DialogRef, useValue: { close, backdropClick, keydownEvents } },
       { provide: AccountFacade, useValue: { isPolicyNumberUnique } },
     ],
   });
@@ -41,7 +43,12 @@ function setup(data: PolicyDialogData, unique = true) {
     input(id).dispatchEvent(new Event('input'));
   };
   const submit = () => element.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
-  return { fixture, element, input, type, submit, close, isPolicyNumberUnique };
+  const button = (name: string) =>
+    [...element.querySelectorAll<HTMLButtonElement>('button')].find(
+      (b) => b.textContent?.trim() === name,
+    );
+  const escape = () => keydownEvents.next(new KeyboardEvent('keydown', { key: 'Escape' }));
+  return { fixture, element, input, type, submit, close, isPolicyNumberUnique, button, escape };
 }
 
 describe('PolicyFormDialog', () => {
@@ -96,5 +103,36 @@ describe('PolicyFormDialog', () => {
 
     expect(element.querySelector('[role="alert"]')?.textContent).toContain('did not go through');
     expect(input('policyNo').value).toBe('FAIL-2026-0001');
+  });
+
+  it('closes an untouched form at once on Escape', async () => {
+    const { fixture, close, escape } = setup({ policy, draft: null });
+    await fixture.whenStable();
+
+    escape();
+    expect(close).toHaveBeenCalledOnce();
+  });
+
+  it('asks before discarding edits, and keeps the form on "Keep editing"', async () => {
+    const { fixture, element, type, close, button, escape } = setup({ policy, draft: null });
+    await fixture.whenStable();
+    type('renewalPremium', '700000');
+
+    escape();
+    await fixture.whenStable();
+    expect(close).not.toHaveBeenCalled();
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain(
+      'Discard your unsaved changes?',
+    );
+
+    button('Keep editing')?.click();
+    await fixture.whenStable();
+    expect(close).not.toHaveBeenCalled();
+    expect(button('Save changes')).toBeTruthy();
+
+    button('Cancel')?.click();
+    await fixture.whenStable();
+    button('Discard')?.click();
+    expect(close).toHaveBeenCalledOnce();
   });
 });

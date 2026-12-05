@@ -121,6 +121,8 @@ export class PolicyDialogRoute implements OnInit {
         panelClass: 'app-dialog-panel',
         backdropClass: 'app-dialog-backdrop',
         autoFocus: '#policy-policyNo',
+        // Escape and the backdrop go through the form, which asks before discarding edits.
+        disableClose: true,
         restoreFocus: true,
       },
     );

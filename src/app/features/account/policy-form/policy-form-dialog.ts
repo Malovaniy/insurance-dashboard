@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { type AbstractControl, ReactiveFormsModule } from '@angular/forms';
-import { defer, exhaustMap, filter, of, Subject, take } from 'rxjs';
+import { defer, exhaustMap, filter, merge, of, Subject, take } from 'rxjs';
 import {
   LINES_OF_BUSINESS,
   type Policy,
@@ -96,6 +96,8 @@ export class PolicyFormDialog {
   );
 
   protected readonly submitted = signal(false);
+  /** Set when the user tries to close a form with unsaved edits. */
+  protected readonly confirmingDiscard = signal(false);
   private readonly submits = new Subject<void>();
 
   /**
@@ -165,6 +167,16 @@ export class PolicyFormDialog {
         takeUntilDestroyed(),
       )
       .subscribe(() => this.dialogRef.close(toPolicyDraft(this.form.getRawValue())));
+
+    merge(
+      this.dialogRef.backdropClick,
+      this.dialogRef.keydownEvents.pipe(filter((event) => event.key === 'Escape')),
+    )
+      .pipe(takeUntilDestroyed())
+      .subscribe((event) => {
+        event.preventDefault();
+        this.cancel();
+      });
   }
 
   protected submit(): void {
@@ -173,8 +185,26 @@ export class PolicyFormDialog {
     this.submits.next();
   }
 
+  /** Closes at once when nothing would be lost; otherwise asks first (a second request discards). */
   protected cancel(): void {
-    this.dialogRef.close();
+    const hasEdits = this.form.dirty || this.restored;
+    if (!hasEdits || this.confirmingDiscard()) {
+      this.dialogRef.close();
+      return;
+    }
+    this.confirmingDiscard.set(true);
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLElement>('.keep-editing')?.focus(),
+      { injector: this.injector },
+    );
+  }
+
+  protected keepEditing(): void {
+    this.confirmingDiscard.set(false);
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLElement>('#policy-policyNo')?.focus(),
+      { injector: this.injector },
+    );
   }
 
   /** The error replaces the hint in the same reserved line, so only one is described. */
