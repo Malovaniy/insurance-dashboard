@@ -113,6 +113,17 @@ export class PoliciesTable {
   /** The row the user picked last; it stays highlighted until another row is picked. */
   protected readonly activeId = signal<number | null>(null);
 
+  /** The picked policy while its row is on screen and saved (not mid-save, not filtered out). */
+  protected readonly activePolicy = computed(() => {
+    const id = this.activeId();
+    if (id === null || id < 0) return null;
+    return (
+      this.groups()
+        .flatMap((group) => group.items)
+        .find((policy) => policy.id === id) ?? null
+    );
+  });
+
   protected toggleActive(id: number): void {
     this.activeId.update((current) => (current === id ? null : id));
   }

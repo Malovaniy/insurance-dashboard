@@ -36,7 +36,7 @@ async function fillRequiredPolicyFields(page: Page, policyNo: string): Promise<v
 }
 
 test.describe('policy management', () => {
-  test('a policy row stays active after a click or Enter', async ({ page }) => {
+  test('a picked policy row stays active and can be edited', async ({ page }) => {
     await page.goto(ACCOUNT_URL);
     const table = await openPoliciesTable(page);
     const [first, second] = [table.locator('tbody tr').nth(0), table.locator('tbody tr').nth(1)];
@@ -48,6 +48,12 @@ test.describe('policy management', () => {
     await page.keyboard.press('Enter');
     await expect(second).toHaveAttribute('aria-current', 'true');
     await expect(first).not.toHaveAttribute('aria-current', 'true');
+
+    // The picked row can be edited from the toolbar.
+    const policyNo = (await second.locator('.cell-secondary').innerText()).trim();
+    await table.getByRole('link', { name: new RegExp(`^Edit policy .*${policyNo}`) }).click();
+    const dialog = page.getByRole('dialog', { name: 'Edit policy' });
+    await expect(dialog.getByLabel('Policy number')).toHaveValue(policyNo);
   });
 
   test('an underwriter finds an account and adds a policy', async ({ page }) => {

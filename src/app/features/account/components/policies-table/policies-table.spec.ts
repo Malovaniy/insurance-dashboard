@@ -105,6 +105,18 @@ describe('PoliciesTable', () => {
     expect(first!.hasAttribute('aria-current')).toBe(false);
   });
 
+  it('offers Edit policy for the picked row only', async () => {
+    const { user } = await setup();
+    expect(screen.queryByRole('link', { name: /^Edit policy/ })).toBeNull();
+
+    await user.click(within(bodyRows()[1]!).getByText('Workers Comp'));
+    const edit = screen.getByRole('link', { name: 'Edit policy Workers Comp WC-2026-2371' });
+    expect(edit.getAttribute('href')).toBe('/policies/5002/edit');
+
+    await user.click(within(bodyRows()[1]!).getByText('Workers Comp'));
+    expect(screen.queryByRole('link', { name: /^Edit policy/ })).toBeNull();
+  });
+
   it('deletes a policy only after confirmation', async () => {
     const { user, deletePolicy } = await setup();
 

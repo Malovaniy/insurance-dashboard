@@ -10,8 +10,14 @@
   padding: var(--space-6);
 }
 
+// Edit (when shown) and Add sit together at the right end of the toolbar.
+.edit,
 .add {
   margin-left: auto;
+}
+
+.edit + .add {
+  margin-left: 0;
 }
 
 .table-scroll {
