@@ -9,16 +9,8 @@ import { MyAccounts } from './components/my-accounts/my-accounts';
 @Component({
   selector: 'app-accounts-page',
   imports: [MyAccounts],
-  template: `
-    <h1 class="sr-only">Accounts</h1>
-    <app-my-accounts />
-  `,
-  styles: `
-    :host {
-      display: block;
-      padding-top: var(--space-1);
-    }
-  `,
+  templateUrl: './accounts-page.html',
+  styleUrl: './accounts-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsPage {}

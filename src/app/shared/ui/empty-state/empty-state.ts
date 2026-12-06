@@ -6,33 +6,8 @@ import { type IconName } from '../icon/icon-name';
 @Component({
   selector: 'app-empty-state',
   imports: [Icon],
-  template: `
-    <app-icon [name]="icon()" [size]="32" />
-    <p class="title">{{ title() }}</p>
-    @if (message()) {
-      <p class="message">{{ message() }}</p>
-    }
-    <ng-content />
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      align-items: center;
-      padding: var(--space-8) var(--space-4);
-      color: var(--color-text-muted);
-      text-align: center;
-    }
-    .title {
-      font-size: var(--font-size-lg);
-      color: var(--color-text);
-    }
-    .message {
-      max-width: 40ch;
-      font-size: var(--font-size-sm);
-    }
-  `,
+  templateUrl: './empty-state.html',
+  styleUrl: './empty-state.scss',
   host: { role: 'status' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -8,15 +8,7 @@ let nextCardId = 0;
  */
 @Component({
   selector: 'app-card',
-  template: `
-    @if (heading()) {
-      <header class="card__header">
-        <h2 class="card__title" [id]="headingId">{{ heading() }}</h2>
-        <ng-content select="[cardActions]" />
-      </header>
-    }
-    <ng-content />
-  `,
+  templateUrl: './card.html',
   styleUrl: './card.scss',
   host: {
     class: 'card',

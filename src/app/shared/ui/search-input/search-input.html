@@ -1,0 +1,10 @@
+<label class="sr-only" [for]="inputId">{{ label() }}</label>
+<input
+  type="search"
+  class="field"
+  autocomplete="off"
+  [id]="inputId"
+  [placeholder]="placeholder()"
+  [value]="value()"
+  (input)="onInput($event)"
+/>

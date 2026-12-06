@@ -24,79 +24,8 @@ const PADDING = 3;
  */
 @Component({
   selector: 'app-line-chart',
-  template: `
-    <svg
-      class="plot"
-      [attr.viewBox]="viewBox"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path class="line" [attr.d]="path()" vector-effect="non-scaling-stroke" />
-    </svg>
-    <div class="ticks" aria-hidden="true">
-      @for (tick of ticks(); track tick.x) {
-        <span class="tick" [style.left.%]="tick.x" [attr.data-edge]="tick.edge">{{
-          tick.label
-        }}</span>
-      }
-    </div>
-    <table class="sr-only">
-      <caption>
-        {{
-          label()
-        }}
-      </caption>
-      <tbody>
-        @for (point of points(); track $index) {
-          <tr>
-            <th scope="row">{{ point.label }}</th>
-            <td>{{ point.value }}{{ unit() }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  `,
-  styles: `
-    :host {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      min-width: 0;
-    }
-    .plot {
-      display: block;
-      width: 100%;
-      height: var(--chart-height, 3rem);
-      overflow: visible;
-    }
-    .line {
-      fill: none;
-      stroke: var(--chart-color, var(--color-primary));
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .ticks {
-      position: relative;
-      height: 1.25rem;
-      font-size: var(--font-size-sm);
-      color: var(--color-text-muted);
-    }
-    .tick {
-      position: absolute;
-      top: 0;
-      transform: translateX(-50%);
-      white-space: nowrap;
-    }
-    .tick[data-edge='start'] {
-      transform: none;
-    }
-    .tick[data-edge='end'] {
-      transform: translateX(-100%);
-    }
-  `,
+  templateUrl: './line-chart.html',
+  styleUrl: './line-chart.scss',
   host: { role: 'figure', '[attr.aria-label]': 'label()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

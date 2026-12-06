@@ -1,0 +1,8 @@
+<h2 class="title" [id]="titleId">{{ data.title }}</h2>
+<p class="message" [id]="messageId">{{ data.message }}</p>
+<div class="actions">
+  <button type="button" appButton="ghost" class="cancel" (click)="ref.close(false)">Cancel</button>
+  <button type="button" appButton="danger" (click)="ref.close(true)">
+    {{ data.confirmLabel }}
+  </button>
+</div>

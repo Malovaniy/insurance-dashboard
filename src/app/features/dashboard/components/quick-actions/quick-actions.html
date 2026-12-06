@@ -1,0 +1,9 @@
+<app-card heading="Quick actions">
+  <ul class="actions" role="list">
+    @for (action of actions; track action.path) {
+      <li>
+        <a appButton block [routerLink]="action.path">{{ action.label }}</a>
+      </li>
+    }
+  </ul>
+</app-card>

@@ -19,49 +19,8 @@ const MESSAGE_ID = 'confirm-dialog-message';
 @Component({
   selector: 'app-confirm-dialog',
   imports: [Button],
-  template: `
-    <h2 class="title" [id]="titleId">{{ data.title }}</h2>
-    <p class="message" [id]="messageId">{{ data.message }}</p>
-    <div class="actions">
-      <button type="button" appButton="ghost" class="cancel" (click)="ref.close(false)">
-        Cancel
-      </button>
-      <button type="button" appButton="danger" (click)="ref.close(true)">
-        {{ data.confirmLabel }}
-      </button>
-    </div>
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      padding: var(--space-6);
-      color: var(--color-text);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 24px 64px rgb(0 0 0 / 55%);
-    }
-
-    .title {
-      margin: 0;
-      font-size: var(--font-size-xl);
-      font-weight: 500;
-    }
-
-    .message {
-      margin: 0;
-      color: var(--color-text-secondary);
-    }
-
-    .actions {
-      display: flex;
-      gap: var(--space-3);
-      justify-content: flex-end;
-      margin-top: var(--space-2);
-    }
-  `,
+  templateUrl: './confirm-dialog.html',
+  styleUrl: './confirm-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmDialog {

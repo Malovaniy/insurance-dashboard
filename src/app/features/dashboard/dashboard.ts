@@ -10,18 +10,7 @@ import { DashboardFacade } from './data-access/dashboard-facade';
 @Component({
   selector: 'app-dashboard',
   imports: [WorkQueue, PortfolioGoals, QuickActions, MarketIntelligence, MyAccounts],
-  template: `
-    <h1 class="sr-only">Dashboard</h1>
-    <div class="overview">
-      <app-work-queue class="overview__queue" />
-      <app-portfolio-goals class="overview__goals" />
-      <div class="overview__side">
-        <app-quick-actions />
-        <app-market-intelligence class="overview__market" />
-      </div>
-    </div>
-    <app-my-accounts class="accounts" />
-  `,
+  templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

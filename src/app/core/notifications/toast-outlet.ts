@@ -15,28 +15,7 @@ const ICONS: Record<ToastKind, IconName> = {
 @Component({
   selector: 'app-toast-outlet',
   imports: [Icon],
-  template: `
-    <ol class="toasts" role="list" aria-live="polite" aria-relevant="additions">
-      @for (toast of store.toasts(); track toast.id) {
-        <li
-          class="toast"
-          [attr.data-kind]="toast.kind"
-          [attr.role]="toast.kind === 'error' ? 'alert' : 'status'"
-        >
-          <app-icon [name]="icons[toast.kind]" [size]="20" />
-          <p class="toast__message">{{ toast.message }}</p>
-          <button
-            type="button"
-            class="toast__close"
-            aria-label="Dismiss notification"
-            (click)="store.dismiss(toast.id)"
-          >
-            <app-icon name="x" [size]="16" />
-          </button>
-        </li>
-      }
-    </ol>
-  `,
+  templateUrl: './toast-outlet.html',
   styleUrl: './toast-outlet.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

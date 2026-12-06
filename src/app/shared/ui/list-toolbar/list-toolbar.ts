@@ -18,72 +18,8 @@ let nextToolbarId = 0;
 @Component({
   selector: 'app-list-toolbar',
   imports: [Button, CdkMenu, CdkMenuGroup, CdkMenuItemRadio, CdkMenuTrigger, SearchInput],
-  template: `
-    <app-search-input [label]="searchLabel()" [(value)]="search" />
-
-    <button type="button" appButton="outline" size="sm" [cdkMenuTriggerFor]="filterMenu">
-      Filter
-      @if (activeFilter(); as active) {
-        <span class="sr-only">(showing {{ active }})</span>
-      }
-    </button>
-    <ng-template #filterMenu>
-      <div class="menu-panel" cdkMenu>
-        <p class="menu-label" [id]="id + '-filter'">{{ filterLabel() }}</p>
-        <div cdkMenuGroup [attr.aria-labelledby]="id + '-filter'">
-          @for (option of filterOptions(); track option.value) {
-            <button
-              type="button"
-              class="menu-item"
-              cdkMenuItemRadio
-              [cdkMenuItemChecked]="filter() === option.value"
-              (cdkMenuItemTriggered)="filter.set(option.value)"
-            >
-              {{ option.label }}
-            </button>
-          }
-        </div>
-      </div>
-    </ng-template>
-
-    <button type="button" appButton="outline" size="sm" [cdkMenuTriggerFor]="groupMenu">
-      Group
-    </button>
-    <ng-template #groupMenu>
-      <div class="menu-panel" cdkMenu>
-        <p class="menu-label" [id]="id + '-group'">Group by</p>
-        <div cdkMenuGroup [attr.aria-labelledby]="id + '-group'">
-          @for (option of groupOptions(); track option.value) {
-            <button
-              type="button"
-              class="menu-item"
-              cdkMenuItemRadio
-              [cdkMenuItemChecked]="group() === option.value"
-              (cdkMenuItemTriggered)="group.set(option.value)"
-            >
-              {{ option.label }}
-            </button>
-          }
-        </div>
-      </div>
-    </ng-template>
-
-    <ng-content />
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      align-items: center;
-    }
-    [appButton] {
-      min-width: 6.25rem;
-    }
-    [appButton][aria-expanded='true'] {
-      background: var(--color-primary-soft);
-    }
-  `,
+  templateUrl: './list-toolbar.html',
+  styleUrl: './list-toolbar.scss',
   host: { role: 'group', '[attr.aria-label]': 'toolbarLabel()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -7,22 +7,8 @@ import { EmptyState } from '../../shared/ui/empty-state/empty-state';
 @Component({
   selector: 'app-coming-soon',
   imports: [EmptyState, Button, RouterLink],
-  template: `
-    <h1 class="sr-only">{{ title() }}</h1>
-    <app-empty-state
-      icon="layers"
-      [title]="title() + ' is coming soon'"
-      message="This section is outside the scope of this demo."
-    >
-      <a appButton="outline" size="sm" routerLink="/dashboard">Back to dashboard</a>
-    </app-empty-state>
-  `,
-  styles: `
-    :host {
-      display: block;
-      padding-top: var(--space-12);
-    }
-  `,
+  templateUrl: './coming-soon.html',
+  styleUrl: './coming-soon.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComingSoon {

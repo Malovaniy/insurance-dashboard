@@ -1,0 +1,26 @@
+@switch (facade.insightsStatus()) {
+  @case ('error') {
+    <app-error-state
+      message="Compliance checks could not be loaded."
+      (retry)="facade.retryInsights()"
+    />
+  }
+  @case ('success') {
+    <ul class="checks">
+      @for (item of facade.insights()?.compliance.items ?? []; track item.key) {
+        <li class="check" [class.check--open]="!item.done">
+          <app-icon [name]="item.done ? 'circle-check' : 'circle-dashed'" [size]="22" />
+          {{ item.label }}
+          <span class="sr-only">{{ item.done ? '(done)' : '(outstanding)' }}</span>
+        </li>
+      }
+    </ul>
+  }
+  @default {
+    <ul class="checks" aria-hidden="true">
+      @for (item of skeletonItems; track item) {
+        <li class="check"><app-skeleton width="11rem" /></li>
+      }
+    </ul>
+  }
+}

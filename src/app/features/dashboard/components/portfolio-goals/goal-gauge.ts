@@ -14,45 +14,7 @@ export interface GaugeZone {
  */
 @Component({
   selector: 'app-goal-gauge',
-  template: `
-    <p class="label" [id]="labelId()">{{ label() }}</p>
-    <div
-      class="gauge"
-      role="meter"
-      [attr.aria-labelledby]="labelId()"
-      [attr.aria-valuemin]="min()"
-      [attr.aria-valuemax]="max()"
-      [attr.aria-valuenow]="value()"
-      [attr.aria-valuetext]="valueText()"
-    >
-      <span class="target" [style.left.%]="targetPosition()" aria-hidden="true">
-        <span class="target__text">{{ targetText() }}</span>
-        <span class="target__arrow"></span>
-      </span>
-      <div class="track" aria-hidden="true">
-        @for (zone of positionedZones(); track zone.from) {
-          <span
-            class="zone"
-            [attr.data-tone]="zone.tone"
-            [style.left.%]="zone.left"
-            [style.width.%]="zone.width"
-          ></span>
-        }
-        <span class="value" [style.left.%]="valuePosition()" [attr.data-tone]="valueTone()">{{
-          valueLabel()
-        }}</span>
-      </div>
-      <span
-        class="marker"
-        [style.left.%]="valuePosition()"
-        [attr.data-tone]="valueTone()"
-        aria-hidden="true"
-      >
-        <span class="marker__arrow"></span>
-        <span class="marker__text">{{ caption() }}</span>
-      </span>
-    </div>
-  `,
+  templateUrl: './goal-gauge.html',
   styleUrl: './goal-gauge.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

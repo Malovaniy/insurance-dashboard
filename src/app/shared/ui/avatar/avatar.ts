@@ -3,22 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 /** Circular initials avatar. */
 @Component({
   selector: 'app-avatar',
-  template: `{{ text() }}`,
-  styles: `
-    :host {
-      display: inline-grid;
-      flex-shrink: 0;
-      place-items: center;
-      width: var(--avatar-size, 2rem);
-      height: var(--avatar-size, 2rem);
-      font-size: calc(var(--avatar-size, 2rem) * 0.42);
-      font-weight: 500;
-      color: var(--color-text);
-      text-transform: uppercase;
-      background: var(--color-primary-deep);
-      border-radius: 50%;
-    }
-  `,
+  templateUrl: './avatar.html',
+  styleUrl: './avatar.scss',
   host: {
     'aria-hidden': 'true',
     '[style.--avatar-size]': 'size()',

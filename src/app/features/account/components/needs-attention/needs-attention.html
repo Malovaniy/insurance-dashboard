@@ -1,0 +1,41 @@
+<h2 class="title" id="attention-title">
+  <app-icon name="circle-alert" [size]="22" />
+  Needs Attention
+</h2>
+@switch (status()) {
+  @case ('error') {
+    <p class="error">
+      Attention items could not be loaded.
+      <button type="button" class="text-link" (click)="retry.emit()">Try again</button>
+    </p>
+  }
+  @case ('success') {
+    @if (items().length) {
+      <ul class="items">
+        @for (item of items(); track item.id) {
+          <li class="item">
+            <span class="item__title">{{ item.title }}</span>
+            <span class="item__detail">{{ item.detail }}</span>
+            <a class="text-link" routerLink="/documents">
+              {{ item.linkLabel }}<span class="sr-only">: {{ item.title }}</span>
+              <app-icon name="arrow-right" [size]="14" />
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="error">Nothing needs your attention right now.</p>
+    }
+  }
+  @default {
+    <ul class="items" aria-hidden="true">
+      @for (item of skeletonItems; track item) {
+        <li class="item">
+          <app-skeleton width="9rem" />
+          <app-skeleton width="7rem" height="0.75rem" />
+          <app-skeleton width="6rem" height="0.875rem" />
+        </li>
+      }
+    </ul>
+  }
+}

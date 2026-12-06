@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  padding-bottom: var(--space-12);
+}
+.nav {
+  display: block;
+  padding-block: var(--space-4);
+}
+.main {
+  display: block;
+  outline: none;
+}
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1200;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-inverse);
+  background: var(--color-primary-fill);
+  border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}

@@ -1,0 +1,44 @@
+<app-list-toolbar
+  toolbarLabel="Message tools"
+  searchLabel="Search messages"
+  [filterOptions]="filterOptions"
+  [groupOptions]="groupOptions"
+  [(search)]="search"
+  [(filter)]="status"
+  [(group)]="grouping"
+/>
+
+@switch (facade.messagesStatus()) {
+  @case ('error') {
+    <app-error-state message="Messages could not be loaded." (retry)="facade.retryMessages()" />
+  }
+  @case ('success') {
+    <p class="sr-only" role="status">{{ resultSummary() }}</p>
+    @for (group of groups(); track group.key) {
+      @if (group.label) {
+        <h3 class="group-title">{{ group.label }} · {{ group.items.length }}</h3>
+      }
+      <div class="messages">
+        @for (message of group.items; track message.id) {
+          <app-message-card [message]="message" />
+        }
+      </div>
+    } @empty {
+      <app-empty-state
+        title="No messages found"
+        [message]="
+          facade.messages().length
+            ? 'Try a different search or filter.'
+            : 'Nothing has been sent about this account yet.'
+        "
+      />
+    }
+  }
+  @default {
+    <div class="messages" aria-hidden="true">
+      @for (card of skeletonCards; track card) {
+        <app-skeleton height="9rem" radius="var(--radius-xl)" />
+      }
+    </div>
+  }
+}

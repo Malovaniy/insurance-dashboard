@@ -24,31 +24,7 @@ type NavigationKey = (typeof NAVIGATION_KEYS)[number];
  */
 @Component({
   selector: 'app-tab-group',
-  template: `
-    <div class="tabs" role="tablist" [attr.aria-label]="ariaLabel()">
-      @for (tab of tabs(); track tab.id) {
-        @let active = tab.id === selected();
-        <button
-          #tabButton
-          type="button"
-          role="tab"
-          class="tab"
-          [class.tab--active]="active"
-          [id]="tabId(tab.id)"
-          [attr.aria-selected]="active"
-          [attr.aria-controls]="panelId()"
-          [tabIndex]="active ? 0 : -1"
-          (click)="select(tab.id)"
-          (keydown)="onKeydown($event)"
-        >
-          {{ tab.label }}
-          @if (tab.count !== null && tab.count !== undefined) {
-            <span class="tab__count">({{ tab.count }})</span>
-          }
-        </button>
-      }
-    </div>
-  `,
+  templateUrl: './tab-group.html',
   styleUrl: './tab-group.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

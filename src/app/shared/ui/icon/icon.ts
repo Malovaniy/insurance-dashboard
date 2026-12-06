@@ -13,30 +13,8 @@ import { type IconName } from './icon-name';
  */
 @Component({
   selector: 'app-icon',
-  template: `
-    <svg
-      [attr.width]="size()"
-      [attr.height]="size()"
-      [attr.stroke-width]="strokeWidth()"
-      [attr.aria-hidden]="label() ? null : 'true'"
-      [attr.aria-label]="label()"
-      [attr.role]="label() ? 'img' : null"
-      focusable="false"
-      fill="none"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <use [attr.href]="href()" />
-    </svg>
-  `,
-  styles: `
-    :host {
-      display: inline-flex;
-      flex-shrink: 0;
-      line-height: 0;
-    }
-  `,
+  templateUrl: './icon.html',
+  styleUrl: './icon.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Icon {

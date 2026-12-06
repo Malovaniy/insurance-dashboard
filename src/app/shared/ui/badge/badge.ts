@@ -6,7 +6,7 @@ export type BadgeAppearance = 'solid' | 'soft' | 'outline';
 /** Small pill label: loss-ratio chips, appetite, triage score, message status. */
 @Component({
   selector: 'app-badge',
-  template: `<ng-content />`,
+  templateUrl: './badge.html',
   styleUrl: './badge.scss',
   host: {
     '[attr.data-tone]': 'tone()',

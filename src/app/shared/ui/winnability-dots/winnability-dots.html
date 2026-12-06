@@ -1,0 +1,8 @@
+<span class="dots" aria-hidden="true">
+  @for (dot of dots; track dot) {
+    <span class="dot" [class.dot--on]="dot <= level().rank"></span>
+  }
+</span>
+@if (showLabel()) {
+  <span class="label" aria-hidden="true">{{ level().label }}</span>
+}

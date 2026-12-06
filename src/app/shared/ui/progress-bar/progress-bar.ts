@@ -14,7 +14,7 @@ export type ProgressTone = 'primary' | 'success' | 'warning';
  */
 @Component({
   selector: 'app-progress-bar',
-  template: ` <span class="fill" [style.width.%]="percent()"><ng-content /></span> `,
+  templateUrl: './progress-bar.html',
   styleUrl: './progress-bar.scss',
   host: {
     role: 'progressbar',

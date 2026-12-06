@@ -1,0 +1,15 @@
+<ol class="steps">
+  @for (step of steps(); track step.id) {
+    <li
+      class="step"
+      [class.step--done]="step.done"
+      [attr.aria-current]="step.current ? 'step' : null"
+    >
+      <span class="marker" aria-hidden="true">
+        <app-icon name="check" [size]="14" [strokeWidth]="2.5" />
+      </span>
+      <span class="label">{{ step.label }}</span>
+      <span class="sr-only">{{ step.done ? '(completed)' : '(not started)' }}</span>
+    </li>
+  }
+</ol>

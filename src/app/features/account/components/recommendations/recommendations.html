@@ -1,0 +1,41 @@
+<h4 class="title" id="recommendations-title">
+  <app-icon name="rocket" [size]="24" />
+  AI-Powered Recommendations
+</h4>
+<ul class="list">
+  @for (recommendation of facade.insights()?.recommendations ?? []; track recommendation.id) {
+    @let pending = facade.pendingRecommendationIds().includes(recommendation.id);
+    <li class="item">
+      <div class="text">
+        <p class="item__title" [id]="'recommendation-' + recommendation.id">
+          {{ recommendation.title }}
+        </p>
+        <p class="item__description">{{ recommendation.description }}</p>
+      </div>
+      @if (recommendation.applied) {
+        <span class="applied" role="status">
+          <app-icon
+            [name]="pending ? 'loader-circle' : 'check'"
+            [size]="18"
+            [class.spin]="pending"
+          />
+          {{ pending ? 'Applying…' : 'Applied' }}
+        </span>
+      } @else {
+        <button
+          type="button"
+          appButton="success"
+          class="apply"
+          [disabled]="!facade.canEdit()"
+          [attr.aria-describedby]="'recommendation-' + recommendation.id"
+          [title]="facade.canEdit() ? '' : 'Viewers cannot apply recommendations'"
+          (click)="facade.applyRecommendation(recommendation.id)"
+        >
+          Apply
+        </button>
+      }
+    </li>
+  } @empty {
+    <li class="item__description">No recommendations for this account yet.</li>
+  }
+</ul>

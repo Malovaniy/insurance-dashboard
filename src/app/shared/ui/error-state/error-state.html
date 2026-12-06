@@ -1,0 +1,6 @@
+<app-icon name="triangle-alert" [size]="28" />
+<p class="message">{{ message() }}</p>
+<button type="button" appButton="outline" size="sm" (click)="retry.emit()">
+  <app-icon name="refresh-cw" [size]="16" />
+  Try again
+</button>

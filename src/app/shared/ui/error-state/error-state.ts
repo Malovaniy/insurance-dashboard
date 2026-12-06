@@ -6,29 +6,8 @@ import { Icon } from '../icon/icon';
 @Component({
   selector: 'app-error-state',
   imports: [Icon, Button],
-  template: `
-    <app-icon name="triangle-alert" [size]="28" />
-    <p class="message">{{ message() }}</p>
-    <button type="button" appButton="outline" size="sm" (click)="retry.emit()">
-      <app-icon name="refresh-cw" [size]="16" />
-      Try again
-    </button>
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      align-items: center;
-      padding: var(--space-8) var(--space-4);
-      color: var(--color-danger-text);
-      text-align: center;
-    }
-    .message {
-      max-width: 44ch;
-      color: var(--color-text);
-    }
-  `,
+  templateUrl: './error-state.html',
+  styleUrl: './error-state.scss',
   host: { role: 'alert' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
